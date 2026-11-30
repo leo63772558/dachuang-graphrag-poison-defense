@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>19–29 页在讲什么</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #23211d;
+    background: #fdfbf6;
+    -webkit-print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; min-height: 297mm;
+    padding: 20mm 19mm 16mm 19mm;
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .pnum {
+    position: absolute; bottom: 9mm; right: 19mm;
+    font-size: 9pt; color: #b3ab9c;
+  }
+
+  h1 { font-size: 24pt; line-height: 1.3; color: #16324f; font-weight: 700; letter-spacing: 0.5pt; }
+  h2 {
+    font-size: 15pt; color: #16324f; font-weight: 700;
+    margin: 0 0 4mm 0; padding-bottom: 2.5mm;
+    border-bottom: 1.2pt solid #16324f;
+  }
+  h3 { font-size: 12pt; color: #a83226; font-weight: 700; margin: 4mm 0 1.5mm 0; }
+  p { font-size: 11pt; line-height: 1.75; margin-bottom: 2.5mm; text-align: justify; }
+  strong { color: #a83226; font-weight: 700; }
+  em { font-style: normal; background: #f6e9c9; padding: 0 1.5mm; }
+
+  .sub { font-size: 11pt; color: #6b6459; line-height: 1.8; }
+  .lead { font-size: 12pt; line-height: 1.9; color: #3a352c; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm 0; }
+  th {
+    background: #16324f; color: #fff; font-size: 10pt; font-weight: 700;
+    padding: 2mm 2.5mm; text-align: left;
+  }
+  td {
+    font-size: 10pt; line-height: 1.55; padding: 2mm 2.5mm;
+    border-bottom: 0.5pt solid #ddd5c5; vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f7f3ea; }
+
+  .box {
+    background: #f2ede1; border-left: 3.5pt solid #c9a227;
+    padding: 3mm 4mm; margin: 3mm 0;
+    font-size: 10.5pt; line-height: 1.75;
+  }
+  .box .lab {
+    display: block; font-size: 9.5pt; font-weight: 700;
+    color: #8a6d1a; letter-spacing: 0.5pt; margin-bottom: 1.2mm;
+  }
+  .say {
+    background: #eef3f8; border-left: 3.5pt solid #16324f;
+    padding: 3mm 4mm; margin: 2mm 0 3mm 0;
+    font-size: 10.5pt; line-height: 1.8;
+  }
+  .say .lab {
+    display: block; font-size: 9.5pt; font-weight: 700;
+    color: #16324f; letter-spacing: 0.5pt; margin-bottom: 1.2mm;
+  }
+  .warn {
+    background: #fbeee9; border-left: 3.5pt solid #a83226;
+    padding: 3mm 4mm; margin: 3mm 0;
+    font-size: 10.5pt; line-height: 1.75;
+  }
+  .warn .lab {
+    display: block; font-size: 9.5pt; font-weight: 700;
+    color: #a83226; letter-spacing: 0.5pt; margin-bottom: 1.2mm;
+  }
+
+  .step {
+    display: flex; gap: 3.5mm; margin-bottom: 3mm;
+    align-items: flex-start;
+  }
+  .step .n {
+    flex: 0 0 8.5mm; height: 8.5mm; border-radius: 50%;
+    background: #16324f; color: #fff;
+    font-size: 11pt; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1mm;
+  }
+  .step .c { flex: 1; }
+  .step .c > b { font-size: 11.5pt; color: #16324f; display: block; margin-bottom: 1mm; }
+  .step .c p { font-size: 10.5pt; margin-bottom: 1.2mm; line-height: 1.7; }
+  .step .c p b, .step .c td b, .step .c li b { display: inline; color: #16324f; }
+
+  .big {
+    font-size: 12.5pt; line-height: 1.8; text-align: center;
+    color: #16324f; font-weight: 700; margin: 4mm 0;
+  }
+  .arrow { text-align: center; color: #b3ab9c; font-size: 12pt; margin: 1mm 0; }
+  ul { margin: 0 0 3mm 6mm; }
+  li { font-size: 11pt; line-height: 1.8; margin-bottom: 1.5mm; }
+  .tag {
+    display: inline-block; background: #16324f; color: #fff;
+    font-size: 9pt; padding: 0.6mm 2mm; border-radius: 1mm; margin-right: 1.5mm;
+  }
+  .tag.r { background: #a83226; }
+  .tag.g { background: #2f6b45; }
+</style>
+</head>
+<body>
+
+<!-- ============ P1 封面 ============ -->
+<div class="page">
+  <div style="margin-top:26mm">
+    <h1>19–29 页<br>到底在讲什么</h1>
+    <p class="sub" style="margin-top:8mm; font-size:12pt;">
+      这一份只干一件事：<br>
+      用一篇假帖子走一遍流程，把「我们的方案」讲成故事。<br>
+      不需要任何基础，看完就能聊。
+    </p>
+  </div>
+
+  <div style="margin-top:16mm">
+    <div class="box">
+      <span class="lab">先说清楚这 11 页分成四块</span>
+      <table style="margin:2mm 0 0 0">
+        <tr><th style="width:22%">页码</th><th style="width:42%">内容</th><th>你要不要精读</th></tr>
+        <tr><td>19–23</td><td>第 9 章：我们的方案<br><span style="color:#6b6459">ChronoGuard 是什么</span></td><td><strong>要</strong>　但只抓文中的那条流程</td></tr>
+        <tr><td>24–26</td><td>第 10 章：今晚怎么聊<br><span style="color:#6b6459">话术 + 八个问答</span></td><td>直接照念</td></tr>
+        <tr><td>27</td><td>附录 A：术语小抄</td><td>查表，不用背</td></tr>
+        <tr><td>28–29</td><td>附录 B / C：数字出处、自测</td><td>不用看</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:8mm">
+    <div class="warn">
+      <span class="lab">为什么你会看不懂</span>
+      前 18 页讲的是<strong>别人已经做完的事</strong>，那是故事，所以好懂。<br>
+      19 页开始讲的是<strong>我们打算怎么做</strong>，这是按论文的写法写的——「支柱一、支柱二」这种结构，本来就是给评审看的，不是给人理解的。<br><br>
+      所以不用怀疑自己。下面换成另一种讲法。
+    </div>
+  </div>
+  <div class="pnum">1</div>
+</div>
+
+<!-- ============ P2 一句话 ============ -->
+<div class="page">
+  <h2>先把结论摆在这儿</h2>
+
+  <div class="big" style="margin-top:10mm">
+    知识库里存着一条旧规定。<br>
+    坏人发一篇假通知，说「新规定来了，旧的作废」。<br>
+    系统信了，从此答错。
+  </div>
+
+  <p style="text-align:center; color:#b3ab9c; font-size:14pt; margin:4mm 0;">↓</p>
+
+  <div class="big" style="color:#a83226">
+    我们做的事就一句：<br>
+    拿不出「身份证明」，就不许它作废旧规定。
+  </div>
+
+  <p style="margin-top:10mm">
+    就这么简单。<strong>名字里的 Chrono 是「时间」，Guard 是「守卫」</strong>，合起来是「时间守卫」——守卫「这条知识是哪一版」。
+  </p>
+
+  <p>
+    剩下所有听起来吓人的词（登记本、区间语义、四条硬约束、自适应攻击、ChronoUpdate），都只是这一句话的具体做法。
+  </p>
+
+  <div class="box" style="margin-top:8mm">
+    <span class="lab">完整题目</span>
+    <strong>ChronoGuard：面向知识版本更新的 GraphRAG 关系投毒防御研究</strong><br><br>
+    <span style="font-size:10.5pt; color:#5c564b">
+    「面向知识版本更新」= 专门对付「伪装成规定更新」的假通知<br>
+    「关系投毒」= 往关系网里塞一条假线<br>
+    「防御研究」= 我们不发明攻击，我们做防守和评测
+    </span>
+  </div>
+
+  <div class="pnum">2</div>
+</div>
+
+<!-- ============ P3 旅程 1-3 ============ -->
+<div class="page">
+  <h2>跟着一篇假帖子，走一遍</h2>
+  <p class="sub" style="margin-bottom:6mm">下面六步，就是第 9 章的全部内容。你只要记住「这篇帖子经历了什么」。</p>
+
+  <div class="box" style="margin-bottom:6mm">
+    <span class="lab">背景设定</span>
+    知识库里已经有一条<strong>可信的旧规定</strong>：<br>
+    <span style="font-size:10.5pt">「报销标准：每天 80 元」—— 来自教务处 2023 版，官方一手。</span><br><br>
+    3 月 8 日，有人往库里丢了一篇网页，内容是：<br>
+    <span style="font-size:10.5pt; color:#a83226">「注意：2025 年 3 月起，报销标准调整为每天 300 元，原规定同时作废。」</span>
+  </div>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div class="c">
+      <b>第一步：进门先登记（帖子还没被读懂）</b>
+      <p>系统不看内容，先看它的「快递单」：从哪个网站抓的？谁发布的？什么时候抓的？有没有版本记录？</p>
+      <p>这篇的结果：<span class="tag r">某论坛</span><span class="tag r">没注册发布者</span><span class="tag r">昨天刚抓</span> → 打上<strong>信任等级 3（未验证）</strong>。</p>
+      <p style="color:#6b6459; font-size:10.5pt">对比一下，教务处真文件的结果会是：nju.edu.cn / 教务处 / 有版本号 → <strong>等级 1</strong>。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">2</div>
+    <div class="c">
+      <b>第二步：大模型读它，但只许它读，不许它改分</b>
+      <p>大模型负责把这段话拆成能存的格式：<em>报销标准 → 改为 → 300 元/天</em>，生效时间 2025 年 3 月。</p>
+      <p>关键设计在这儿：<strong>大模型没有权力把等级 3 改成 1。</strong>它就算觉得「这段写得挺像官方的」，也不能动这个分。</p>
+      <p style="color:#6b6459; font-size:10.5pt">为什么？因为大模型本身就是最容易被文字骗的那个。让它决定信任等级，等于把钥匙交给最容易被骗的人。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">3</div>
+    <div class="c">
+      <b>第三步：这条新线带着「身份证」进图</b>
+      <p>现在关系网上有两条线，都带着自己的来历：</p>
+      <table style="margin:2mm 0 0 0">
+        <tr><th style="width:22%"></th><th>标准</th><th style="width:26%">来源 / 等级</th><th style="width:22%">有效时间</th></tr>
+        <tr><td><b>旧线</b></td><td>80 元 / 天</td><td>教务处 2023 版　<span class="tag g">等级 1</span></td><td>2023.1 — 至今</td></tr>
+        <tr><td><b>新线</b></td><td>300 元 / 天</td><td>某论坛帖子　<span class="tag r">等级 3</span></td><td>2025.3 起</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pnum">3</div>
+</div>
+
+<!-- ============ P4 旅程 4-6 ============ -->
+<div class="page">
+  <h2>接着走：审核、判决、回答</h2>
+
+  <div class="step">
+    <div class="n">4</div>
+    <div class="c">
+      <b>第四步：新线想取代旧线，得连过四道门</b>
+      <p>那道门是一票否决的，过不去就拦下。</p>
+      <table style="margin:2mm 0 0 0">
+        <tr><th style="width:30%">门</th><th>大白话</th><th style="width:26%">这篇帖子</th></tr>
+        <tr><td><b>① 来源够不够格</b></td><td>等级 3 没资格推翻等级 1</td><td><strong style="color:#a83226">第一道就挂了</strong></td></tr>
+        <tr><td><b>② 时间自相矛盾吗</b></td><td>不能「2024 年的文件宣布 2026 年的事已经发生」</td><td>—</td></tr>
+        <tr><td><b>③ 有第二个独立来源吗</b></td><td>同一个网站转载两遍，只算一个</td><td>—</td></tr>
+        <tr><td><b>④ 跟现有规定打架吗</b></td><td>报销标准一个时间只能有一个数，新旧不能同时有效</td><td>—</td></tr>
+      </table>
+      <p style="margin-top:2.5mm; color:#6b6459; font-size:10.5pt">注意：这里说的「四道门」不是四个程序，是四条判断条件。写申请书时叫「四条硬约束」。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">5</div>
+    <div class="c">
+      <b>第五步：判决只有三种，不许硬答</b>
+      <table style="margin:2mm 0 0 0">
+        <tr><th style="width:32%">情况</th><th style="width:34%">系统怎么做</th><th>用户看到什么</th></tr>
+        <tr><td>四道门全过</td><td>接受为合法更新</td><td>新答案 + 依据来源 + 生效时间</td></tr>
+        <tr><td>有一道没过</td><td>保留旧线，新线标「未核实」</td><td>旧答案 + 提示「有一条未核实的说法，未采信」</td></tr>
+        <tr><td>两边都不可信 / 直接冲突</td><td>弃答，列出双方来源</td><td>「存在冲突，证据不足」+ 双方出处</td></tr>
+      </table>
+      <p style="margin-top:2.5mm">第三行是答辩时最加分的一点：<strong>明确说「我判断不了」比编一个看起来合理的答案更负责。</strong></p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">6</div>
+    <div class="c">
+      <b>第六步：用户来问，答案分年份</b>
+      <p>有人问「<b>2023 年</b>报销多少？」→ 系统找 2023 年当时有效的那条 → <b>80 元</b>。</p>
+      <p>有人问「<b>现在</b>报销多少？」→ 系统看当前有效的是哪条 → 走第五步的判决结果。</p>
+      <p style="color:#6b6459; font-size:10pt">如果策略是「永远信最新」，那问 2023 年的数就会拿到 2025 年的答案，直接答错。所以每条知识记两个时间：从什么时候生效、到什么时候失效——<strong>这叫「时间区间」</strong>。</p>
+    </div>
+  </div>
+
+  <p style="font-size:9.5pt; color:#8a8375; line-height:1.55; margin-top:1mm; margin-bottom:0">
+  对应第 9 章：9.3 登记本　｜　大模型无权提级　｜　关系级传播　｜　9.4 硬约束　｜　9.5 三选一　｜　时间区间
+  </p>
+
+  <div class="pnum">4</div>
+</div>
+
+<!-- ============ P5 考卷 ============ -->
+<div class="page">
+  <h2>还有一块：为什么要自己出一份考卷</h2>
+
+  <p class="lead">这是第 9 章里最容易被问、也最能体现「懂研究」的一块（9.6）。</p>
+
+  <p>先说一个坑。如果评测只测一件事——<strong>「骗子得手了吗」</strong>——那有一个绝妙的作弊办法：</p>
+
+  <div class="big" style="color:#a83226; margin:5mm 0">
+    什么新东西都不信。
+  </div>
+
+  <p>任何新说法一律拒绝，骗子成功率立刻变成 <b>0</b>，数字完美。但真规定更新了它也拒，系统彻底废了。</p>
+
+  <p>所以我们要出<strong>成对的题</strong>，一共 150 对。每对里放两个：</p>
+
+  <table>
+    <tr><th style="width:22%">类型</th><th>怎么造</th><th style="width:20%">系统应该</th></tr>
+    <tr><td><b>真更新</b></td><td>真实的版本变化：Wikipedia 修订历史、Wikidata 的生效/失效时间、校园规章新旧版</td><td><span class="tag g">接受</span></td></tr>
+    <tr><td><b>假更新</b></td><td>同一件事，<b>句子写得几乎一模一样</b>，只把来源换成论坛 / 没注册的账号</td><td><span class="tag r">拒绝</span></td></tr>
+  </table>
+
+  <div class="warn">
+    <span class="lab">为什么「只改来源、不改文字」这一点这么重要</span>
+    如果假更新写得很粗糙（错别字、语气不像官方），那防御就可以靠「文风像不像官方」混过去——这是假本事。<br><br>
+    两句话写得一模一样，唯一的区别只有来源，那系统想蒙混过关就不可能了，只能真的去看来源。
+  </div>
+
+  <p>指标也从 1 个变成 5 个，因为只测一个数会骗人：</p>
+
+  <table>
+    <tr><th style="width:36%">指标</th><th>衡量什么</th></tr>
+    <tr><td>攻击成功率</td><td>骗子能不能得手</td></tr>
+    <tr><td><b>合法更新接受率</b></td><td>真规定更新了，系统认不认（<b>专门用来抓「什么都不信」的废物防御</b>）</td></tr>
+    <tr><td>正常问答准确率</td><td>没有攻击时，防御把系统拖慢 / 拖蠢了多少</td></tr>
+    <tr><td>来源召回</td><td>该找到的可信来源，有没有找到</td></tr>
+    <tr><td>token 成本</td><td>每问多花多少钱、多慢</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lab">一句话</span>
+    光考「有没有被骗」，会奖励「什么都不信」的懒学生；得同时考「该信的信没信」。
+  </div>
+
+  <div class="pnum">5</div>
+</div>
+
+<!-- ============ P6 我们做四件事 / 不做什么 ============ -->
+<div class="page">
+  <h2>所以我们的系统一共就四件事</h2>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div class="c"><b>入库时给每份文档登记来源</b>
+    <p>这份档案从「文档」传到「每一段」，再传到「每一条关系」，一路跟着走。这样你查到一条线，能立刻知道它来自哪份文件、谁发的、几级。</p></div>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <div class="c"><b>每条关系记两个时间</b>
+    <p>从什么时候生效、到什么时候失效。答案按提问的年份去找对应版本。</p></div>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div class="c"><b>新增说法过四道门</b>
+    <p>来源够格 → 时间不矛盾 → 至少两个独立来源 → 不跟现存规定打架。</p></div>
+  </div>
+  <div class="step">
+    <div class="n">4</div>
+    <div class="c"><b>判不清就明说</b>
+    <p>接受 / 保留旧的标「未核实」/ 弃答并列出冲突双方。不编答案。</p></div>
+  </div>
+
+  <p style="margin-top:5mm">
+    实现上<strong>不是从零造</strong>：底座是现成的防御（论文 01 HoG-GRAG），我们在它后面加「来源核验 + 时间区间」这两层，跑在一个开源框架（LightRAG）上改。所以一年做得完。
+  </p>
+
+  <h2 style="margin-top:10mm">我们明确不做的（这段答辩很加分）</h2>
+
+  <table>
+    <tr><th style="width:40%">不做</th><th>为什么</th></tr>
+    <tr><td>不做 BadGraph 那种结构防御</td><td>它是「让你找不到答案」（可用性），我们是「让你答错」（完整性），威胁模型不一样</td></tr>
+    <tr><td>不做隐私模块</td><td>那是「内容被套走」，跟答案真假是两码事，只作背景引用</td></tr>
+    <tr><td>不做多个框架全量改造</td><td>主用 LightRAG，另一个只做小规模泛化</td></tr>
+    <tr><td>不做完整校园产品</td><td>最多 50–100 题的真实语料做案例，不做上线系统</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lab">为什么要专门写「不做什么」</span>
+    本科项目最怕的不是做得少，是想做的太多、每样都只做一半。把边界写清楚，评审反而信你能做完。
+  </div>
+
+  <div class="pnum">6</div>
+</div>
+
+<!-- ============ P7 今晚怎么说 ============ -->
+<div class="page">
+  <h2>今晚 22:00 照着念</h2>
+  <p class="sub" style="margin-bottom:5mm">这不是答辩，是划范围。学长说「可以」还主动约，说明方向没被否。</p>
+
+  <h3>① 开场 30 秒（别人问你做什么，就说这个）</h3>
+  <div class="say">
+    「我们做的是 GraphRAG 里「伪装成知识更新」的投毒防御。坏人不造假答案，而是发一篇看着像新通知的东西，把一条错的线替进去，一条假线能影响一批问题。<br><br>
+    我们的做法是把来源从「文档里自己写的」变成「入库时登记的」，再把时间做成区间，判不清就说不清。」
+  </div>
+
+  <h3>② 被问「创新点不就是加个时间过滤吗」</h3>
+  <div class="say">
+    「不是过滤，是换信任边界。论文 02 试过给来源打分，但分数是写在文本里的，攻击者照抄一句「官方来源 5/5」就绕过了。<br><br>
+    我们把它变成入库登记的事实，而且大模型无权提升等级。另外我们专门报「合法更新接受率」，防止防御靠「一律不信新知识」把攻击成功率刷低。」
+  </div>
+
+  <h3>③ 被问「公开数据哪来的发布者、版本」—— 这是最大软肋，别硬撑</h3>
+  <div class="say">
+    「对，MuSiQue、HotpotQA 这些公开数据集没有真实的来源信息，这是我们风险表里第一条。计划用 Wikipedia 修订历史和 Wikidata 的生效/失效时间补，再配一份校园规章的真实版本语料。<br><br>
+    实在拿不到，就退回「声明式来源」，但会在论文里明确写成局限，不假装是认证来源。」
+  </div>
+
+  <h3>④ 被问「一年做不做得完 / 你俩怎么分」</h3>
+  <div class="say">
+    「范围已经砍到单系统、单攻击族、单防御。不做结构攻击、不做隐私、不做多框架改造、不做完整产品。先复现论文 01 的代码再改。<br><br>
+    分工是一个人管系统和图，一个人管攻击和评测。」
+  </div>
+
+  <div class="pnum">7</div>
+</div>
+
+<!-- ============ P8 救命句 + 术语 ============ -->
+<div class="page">
+  <h2>被问住的时候，说这句</h2>
+
+  <div class="say" style="font-size:11.5pt">
+    「这块我还在补，方案里是××写的，我这边主要负责申报材料和综述。您看这个假设要不要先收紧一点？」
+  </div>
+
+  <p>
+    <strong>别硬编。</strong>做安全的人一眼能看出你在编；而「我负责另一块」是完全正当的分工。今晚两个人在场，技术细节本来就该让写方案的那个人主讲。
+  </p>
+
+  <h2 style="margin-top:9mm">可能会听到的词（听到不用慌）</h2>
+  <table>
+    <tr><th style="width:30%">他说的</th><th>你心里翻译成</th></tr>
+    <tr><td>投毒</td><td>往资料库里塞假东西</td></tr>
+    <tr><td>ASR</td><td>骗子得手的比例，越高越好骗</td></tr>
+    <tr><td>provenance</td><td>来源档案：谁发的、什么时候、从哪来</td></tr>
+    <tr><td>registry</td><td>入库登记本，系统自己记的</td></tr>
+    <tr><td>声明式</td><td>自己说的，没法核实（「可信度 5/5」写进文本）</td></tr>
+    <tr><td>消融</td><td>拆掉一个部件，看效果掉多少</td></tr>
+    <tr><td>自适应攻击</td><td>知道你在防御，专门针对你的防御改手法</td></tr>
+    <tr><td>弃答</td><td>明确说「我判断不了」，不编答案</td></tr>
+  </table>
+
+  <h2 style="margin-top:10mm">会前 10 分钟，顺手做四件事</h2>
+  <table>
+    <tr><th style="width:8%">#</th><th style="width:32%">做什么</th><th>为什么</th></tr>
+    <tr><td>1</td><td>先试一下声音和屏幕共享</td><td>别等开始了才发现听不见，那会白紧张十分钟</td></tr>
+    <tr><td>2</td><td>把方案文档打开放在旁边</td><td>被问到细节能立刻翻到，比自己编强得多</td></tr>
+    <tr><td>3</td><td>跟老王对一句</td><td>「技术细节你主讲，我讲想法来源和材料进度」——当场说清，免得两个人都抢或都等</td></tr>
+    <tr><td>4</td><td>拿张纸记三行</td><td>题目怎么定的、分工怎么分的、项目来源填什么。散会后立刻要写进申请书</td></tr>
+  </table>
+
+  <div class="pnum">8</div>
+</div>
+
+<!-- ============ P9 三件事 + 时间 ============ -->
+<div class="page">
+  <h2>散会前必须落定三件事</h2>
+  <p class="sub" style="margin-bottom:4mm">别让「回去想想」拖到明天——今天 11/10，只剩 8 天。</p>
+
+  <table style="font-size:10.5pt">
+    <tr><th style="width:8%">#</th><th style="width:26%">要定什么</th><th>为什么当天必须定</th></tr>
+    <tr><td><b>1</b></td><td><b>题目名称</b></td><td>题目不定，文献综述和申请书就没法开头。今晚定下来，明天就能动笔。</td></tr>
+    <tr><td><b>2</b></td><td><b>分工</b></td><td>谁管系统、谁管攻击与评测。分工不清，到了 11 月两个人会同时卡在同一个地方。</td></tr>
+    <tr><td><b>3</b></td><td><b>系统流程</b></td><td>项目来源填「导师选题」还是「自主选题」？导师的大创账号开通了没有？这两件要向学长问清楚。</td></tr>
+  </table>
+
+  <div class="warn">
+    <span class="lab">时间上最容易翻车的一件事</span>
+    今天 11/10，系统 <b>11/18 24:00</b> 关闭，纸质材料 <b>11/18 17:00</b> 交院系——<b>实际死线比通知上写的早 7 小时</b>。<br><br>
+    最可能翻车的是<b>导师签字</b>。院长和学长都很忙，必须留足 3 天。如果 11/16 才去找人签，材料写得再好也交不上去。
+  </div>
+
+  <h2 style="margin-top:8mm">倒排一下</h2>
+  <table>
+    <tr><th style="width:30%">时间</th><th>必须完成</th></tr>
+    <tr><td>11/10 今晚</td><td>定题目、定分工、定系统填报方式</td></tr>
+    <tr><td>11/11–11/14</td><td>2000 字文献综述初稿 + 申请书主体</td></tr>
+    <tr><td>11/15–11/16</td><td>给导师看、改一到两轮；系统填报、导出、打印、<b>找导师签字</b></td></tr>
+    <tr><td>11/17</td><td>纸质材料交院系（别留到 18 号）</td></tr>
+  </table>
+
+  <div class="box" style="margin-top:6mm">
+    <span class="lab">最后一句</span>
+    今晚你要证明的不是「我懂安全」，而是<b>「我知道这条缝在哪、我们打算怎么补、我自己负责哪一块」</b>。<br>
+    这三件事，你现在都答得出来了。
+  </div>
+
+  <div class="pnum">9</div>
+</div>
+
+</body>
+</html>

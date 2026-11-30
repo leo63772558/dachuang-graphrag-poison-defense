@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板与范例用法｜2027 大创 GraphRAG 投毒防御</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f4f7; color:#1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height:1.78; font-size:15px; }
+main { max-width: 1000px; margin: 28px auto 60px; background:#fff; padding: 46px 58px 64px;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); border-radius: 10px; }
+nav { max-width:1000px; margin:18px auto -10px; padding:0 8px; font-size:13px; color:#57606a; }
+nav a { color:#0969da; text-decoration:none; margin-right:14px; }
+nav a:hover { text-decoration:underline; }
+h1 { font-size:30px; line-height:1.35; border-bottom:2px solid #d8dee4; padding-bottom:12px; margin:0 0 18px; }
+h2 { font-size:21px; margin:38px 0 14px; padding-bottom:6px; border-bottom:1px solid #e7ebef; }
+h3 { font-size:17px; margin:26px 0 10px; }
+p { margin:10px 0; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:13.5px; }
+th, td { border:1px solid #d0d7de; padding:7px 10px; vertical-align:top; text-align:left; }
+th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fcfcfd; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:90%; }
+pre { background:#f6f8fa; padding:16px 18px; border-radius:8px; overflow:auto; border:1px solid #e7ebef; }
+pre code { background:none; padding:0; }
+blockquote { margin:16px 0; padding:8px 18px; border-left:4px solid #cfd8e3; background:#fafbfc; color:#57606a; }
+blockquote p { margin:6px 0; }
+hr { border:0; border-top:1px solid #e7ebef; margin:32px 0; }
+a { color:#0969da; }
+strong { font-weight:600; }
+@media print { body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0} nav{display:none} }
+</style>
+</head>
+<body>
+<nav><strong>资料包导航：</strong><a href="../index.html">项目导读</a><a href="../01_一页纸事实卡.html">一页纸事实卡</a><a href="../02_文件索引与可信度分级.html">文件索引</a><a href="../45_模板与范例参考/00_这批模板怎么用.html">模板用法</a><span style="color:#8c959f">（本页可直接打印或另存为 PDF）</span></nav>
+<main>
+<h1>这批模板怎么用（12 个文件，共 879 MB）</h1>
+<blockquote>
+<p>归档时间：2026-11-30。全部原件都在本目录，本文件只讲<strong>哪个用在哪儿</strong>，不重复介绍内容。
+用途：12 月 2 日 16:00 预立项答辩的 5 分钟 PPT。</p>
+</blockquote>
+<hr />
+<h2>一、清单</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>目录</th>
+<th>文件</th>
+<th>是什么</th>
+<th>对 5 分钟答辩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>1_四配色</code></td>
+<td>红 / 黄 / 蓝 / 绿 4 个 .pptx</td>
+<td><strong>南大官方</strong>视觉识别模板（党委宣传部发布），每套含完整母版 + 素材</td>
+<td>✅ <strong>用这个做皮肤</strong>，推荐「蓝」</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>2_应用案例</code></td>
+<td>5 个场景：论文答辩 / 申请汇报 / 分享介绍 / 教学讲授 / 年度述职</td>
+<td>官方<strong>成品示范</strong>（论文答辩 16 页、申请汇报 15 页）</td>
+<td>✅ <strong>看骨架和页脚规范</strong>，别整份搬</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>3_开题报告</code></td>
+<td>复合飞行器…研究.pptx</td>
+<td>队友拿到的<strong>国家级大创开题报告成品</strong>，11 页</td>
+<td>✅ <strong>用这个做内容结构</strong>（见同目录拆解笔记）</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>4_其他模板</code></td>
+<td>南大研会（338 MB）、校学生会（81 MB）</td>
+<td>学生组织活动类模板（党建、社团面试、述职、作品展示）</td>
+<td>❌ 风格偏活动，不适合学术答辩</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>5_原始包</code></td>
+<td>完整素材版（82 MB）、应用案例简版（49 MB）</td>
+<td>上面 1、2 两个目录的<strong>原始下载包</strong>，含 Mac 冗余文件</td>
+<td>❌ 仅存档，不用打开</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>上表「目录」列是简称，完整路径见本文件所在目录下的同名子文件夹：<code>1_南大官方模板_2024奋进版_四配色</code>、<code>2_南大应用案例_五种场景</code>、<code>3_国家级大创开题报告_队员提供</code>、<code>4_其他南大模板_压缩包</code>、<code>5_原始压缩包</code>。</p>
+<p>你给的 <code>documents-export-2026-11-30.zip</code> 解开就是那 4 套配色，与「完整素材版」内容重复，已解压到 <code>1_</code> 目录后不再单独保留，避免 80 MB 冗余。</p>
+</blockquote>
+<hr />
+<h2>二、三套风格怎么选</h2>
+<p><strong>结论：视觉用南大 2024 奋进版，结构用队员那份开题报告。</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>南大 2024 奋进版</th>
+<th>队员的开题报告</th>
+<th>研会 / 学生会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>学校官方 VI</td>
+<td>国家级大创成品</td>
+<td>学生活动</td>
+</tr>
+<tr>
+<td>视觉</td>
+<td>校徽、标准色、规范页脚</td>
+<td>通用科技风</td>
+<td>活泼、装饰多</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>章节扉页 + 内容页</td>
+<td>问题—方案—证据—保障</td>
+<td>活动流程</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>任何对外正式场合</td>
+<td>大创答辩</td>
+<td>晚会、招新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么不全用南大范例</strong>：论文答辩范例 16 页里有 3 页封面装饰、1 页原创性声明、1 页目录、4 页章节扉页——<strong>光过渡页就 9 页</strong>，那是 15 分钟以上的节奏。5 分钟里每多一页过渡，就少 30 秒讲内容。</p>
+<p><strong>为什么不全用队员那份</strong>：它是通用模板底色，放在南大的答辩现场不出错，但也不加分；而且它有实物成果，我们没有。</p>
+<hr />
+<h2>三、南大范例的骨架（供中期考核时用）</h2>
+<p>论文答辩范例 16 页的结构是：</p>
+<pre><code>P1–P3   封面（三页装饰性封面，取其一即可）
+P4      论文原创性声明
+P5      目录 CONTENTS
+P6–P7   第一章：研究背景与现状（扉页 01 + 内容）
+P8–P9   第二章：研究思路（扉页 + Step 1）
+P10–P11 第三章：论文结构与研究内容（扉页 + 研究问题）
+P12–P14 第四章：总结与展望（扉页 + 内容）
+P15     参考文献
+P16     敬请老师
+</code></pre>
+<p><strong>这个骨架留给 2027 年春季的中期考核</strong>（那次是 10–15 分钟，用得着）。这次 5 分钟不用。</p>
+<p>南大模板有三个细节值得照做：</p>
+<ol>
+<li><strong>页码和页脚</strong>：底部统一放「项目名 · 页码」，评委翻页时知道进度。</li>
+<li><strong>章节扉页用超大号数字</strong>（01/02/03/04），一眼知道讲到第几部分。</li>
+<li><strong>封面三选一</strong>：官方给了三个封面版式，选最简洁的那个，别用带大图的。</li>
+</ol>
+<hr />
+<h2>四、推荐的 7 页方案（南大皮肤 + 队员骨架）</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>对应队员的页</th>
+<th>内容</th>
+<th>时长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>P1</td>
+<td>封面：项目名 + 李丞渊 / 王聿煊 + 指导教师 仲盛</td>
+<td>5 s</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>P2</td>
+<td><strong>问题</strong>：一条关系排得靠前，是"多份独立证据"还是"被结构放大"——现有方法分不开</td>
+<td>40 s</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>P2 的痛点手法</td>
+<td><strong>现有防御的缺口</strong>：5 类防御、4 类在下游；TDP 只判拓扑、不查来源</td>
+<td>40 s</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>P3 + P5</td>
+<td><strong>方法</strong>：证据账本 → 结构—证据失配评分 → 离线受控删除（一张三步图）</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>P4</td>
+<td><strong>判据</strong>：什么叫"失配"（条件化基线，软降权不自动删）</td>
+<td>50 s</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>P8</td>
+<td><strong>一年计划 + 交付物</strong>：1–4 月复现与 pilot、5–8 月主实验、9–12 月消融成文</td>
+<td>50 s</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>P11</td>
+<td><strong>主动交底 + 致谢</strong>：零实验、TDP 未出全文；请评委判断第一阶段范围</td>
+<td>25 s</td>
+</tr>
+</tbody>
+</table>
+<p>合计 <strong>4 分 30 秒</strong>，留 30 秒缓冲。</p>
+<p>砍掉的：队员的"成果页"（换成"已有基础"，可并入 P6）、"第二个技术点页"、"预算页"、"独立分工页"。</p>
+<hr />
+<h2>五、落地操作（10 分钟）</h2>
+<ol>
+<li>打开 <code>1_南大官方模板_2024奋进版_四配色/南京大学PPT模版【2024奋进版】-蓝.pptx</code>，<strong>另存为</strong> <code>大创答辩_5分钟_李丞渊.pptx</code>（不要改原件）。</li>
+<li>用"幻灯片母版"视图确认母版可用，然后<strong>删掉所有示例页</strong>，只留母版。</li>
+<li>按上面 7 页建页；需要章节感就套一个扉页版式，但 5 分钟<strong>最多用 1 个扉页</strong>。</li>
+<li>字体只用<strong>微软雅黑 / 思源黑体</strong>（系统自带），全篇不超过 2 种字号层级：标题 32–36pt，正文 20–24pt。</li>
+<li><strong>关掉全部动画和切换</strong>（现场电脑可能是 WPS，动画最容易卡）。</li>
+<li>导出两份：<code>.pptx</code> + <code>.pdf</code>，都拷进 U 盘，到场先各试放一次。</li>
+</ol>
+<hr />
+<h2>六、包内版本说明</h2>
+<p><strong>本包为全量包，模板全部是原件，未做任何重编码</strong>——图片、动画、嵌入字体、母版、矢量图、超链接都保持下载时的状态，可直接用于制作。</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>内容</th>
+<th>体积</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1_四配色</code></td>
+<td>4 个母版（红/黄/蓝/绿）</td>
+<td>87 MB</td>
+</tr>
+<tr>
+<td><code>2_五场景</code></td>
+<td>5 个范例</td>
+<td>52 MB</td>
+</tr>
+<tr>
+<td><code>3_开题报告</code></td>
+<td>队员那份，含动画 GIF</td>
+<td>218 MB</td>
+</tr>
+<tr>
+<td><code>4_其他南大模板_压缩包</code></td>
+<td>研会 11 个 + 学生会 7 个（两个原始 zip）</td>
+<td>419 MB</td>
+</tr>
+<tr>
+<td><code>5_原始压缩包</code></td>
+<td>四配色/五场景的下载源包（与 1_、2_ 内容重复，仅作存档）</td>
+<td>213 MB</td>
+</tr>
+</tbody>
+</table>
+<p><code>5_原始压缩包</code> 是 <code>1_</code>、<code>2_</code> 的原始下载件，内容重复。如果只想拷走常用的，删掉这个目录即可少 213 MB，其余不受影响。</p>
+<p>详见同目录 <code>0_包内模板说明.txt</code>。</p>
+</main>
+</body>
+</html>

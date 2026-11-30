@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目导读｜2027 大创 GraphRAG 投毒防御</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f4f7; color:#1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height:1.78; font-size:15px; }
+main { max-width: 1000px; margin: 28px auto 60px; background:#fff; padding: 46px 58px 64px;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); border-radius: 10px; }
+nav { max-width:1000px; margin:18px auto -10px; padding:0 8px; font-size:13px; color:#57606a; }
+nav a { color:#0969da; text-decoration:none; margin-right:14px; }
+nav a:hover { text-decoration:underline; }
+h1 { font-size:30px; line-height:1.35; border-bottom:2px solid #d8dee4; padding-bottom:12px; margin:0 0 18px; }
+h2 { font-size:21px; margin:38px 0 14px; padding-bottom:6px; border-bottom:1px solid #e7ebef; }
+h3 { font-size:17px; margin:26px 0 10px; }
+p { margin:10px 0; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:13.5px; }
+th, td { border:1px solid #d0d7de; padding:7px 10px; vertical-align:top; text-align:left; }
+th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fcfcfd; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:90%; }
+pre { background:#f6f8fa; padding:16px 18px; border-radius:8px; overflow:auto; border:1px solid #e7ebef; }
+pre code { background:none; padding:0; }
+blockquote { margin:16px 0; padding:8px 18px; border-left:4px solid #cfd8e3; background:#fafbfc; color:#57606a; }
+blockquote p { margin:6px 0; }
+hr { border:0; border-top:1px solid #e7ebef; margin:32px 0; }
+a { color:#0969da; }
+strong { font-weight:600; }
+@media print { body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0} nav{display:none} }
+</style>
+</head>
+<body>
+<nav><strong>资料包导航：</strong><a href="index.html">项目导读</a><a href="01_一页纸事实卡.html">一页纸事实卡</a><a href="02_文件索引与可信度分级.html">文件索引</a><a href="45_模板与范例参考/00_这批模板怎么用.html">模板用法</a><span style="color:#8c959f">（本页可直接打印或另存为 PDF）</span></nav>
+<main>
+<h1>先读我｜2027 大创「GraphRAG 投毒防御」资料包</h1>
+<blockquote>
+<p>打包时间：2026-11-30 09:30　｜　打包人：李丞渊（项目负责人）
+用途：给一位完全不了解这个项目的人，在 30–60 分钟内看懂：<strong>我们做什么、做到哪一步、哪里可能站不住、现在最急什么。</strong>
+资料截止：2026-11-30 上午。
+<strong>最新变化：12 月 2 日（周三）16:00 预立项答辩，5 分钟 PPT，第一组第 17 号。</strong></p>
+</blockquote>
+<hr />
+<h2>0. 如果你只有 10 分钟</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>文件</th>
+<th>看什么</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>本文件第 1–4 节</td>
+<td>一句话、基本信息、现在到哪、研究问题</td>
+<td>6 分钟</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>01_一页纸事实卡.md</code></td>
+<td>所有关键数字和日期，可单独打印</td>
+<td>2 分钟</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>CED-GraphRAG_R0 研究设计</code></td>
+<td>摘要 + 第 3、5、7 节：方法、与 TDP 的区别、已知软肋</td>
+<td>15 分钟</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>系统导出_申请书_最终版_2026-11-17.pdf</code></td>
+<td>官方提交口径（9 页）</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>15 页 deck 缩略图</code></td>
+<td>一眼看完汇报结构</td>
+<td>3 分钟</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>2026-11-10 会议纪要</code></td>
+<td>学长定的硬要求</td>
+<td>5 分钟</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>如果只想看「哪里可能翻车」，直接跳到<strong>第 8 节</strong>。</p>
+</blockquote>
+<hr />
+<h2>1. 一句话说清这个项目</h2>
+<p>GraphRAG 会把资料里的实体和关系抽成一张图，再按图去检索。于是一条关系在检索里排得靠前，可能有两种完全不同的原因：</p>
+<ul>
+<li><strong>真的重要</strong>：有多份相互独立的原文直接支持它；</li>
+<li><strong>被人做出来的重要</strong>：攻击者往语料里追加了一批「相关但不直接支持它」的文本，把它的度数、社区覆盖和排名抬上去。</li>
+</ul>
+<p>这两种情况在检索结果里<strong>长得一样</strong>。本项目要做的，就是把它们分开：在索引期给每条关系记一份「证据账本」，在检索期比较它的<strong>结构排名</strong>和<strong>独立直接证据</strong>是否相称；再用「保留直接证据、只删增强声明」的受控删除实验，验证排名是不是真的被周边结构抬起来的。</p>
+<p>防御对象锁定 <strong>GRAGPoison</strong>（论文《GraphRAG under Fire》，IEEE S&amp;P 2026）这一类「攻击者只能追加文本、图由索引流程生成」的投毒。第一阶段只做这一种攻击，不声称能防所有攻击。</p>
+<hr />
+<h2>2. 项目基本信息（以官方提交为准）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目名称</td>
+<td><strong>《面向关系增强投毒的 GraphRAG 检索结构与来源证据一致性方法研究》</strong></td>
+</tr>
+<tr>
+<td>项目负责人</td>
+<td>李丞渊，学号 251880040，软件学院 软件工程3班</td>
+</tr>
+<tr>
+<td>项目成员</td>
+<td>王聿煊，学号 251276013，软件学院 软件工程2班</td>
+</tr>
+<tr>
+<td>指导教师</td>
+<td>仲盛（工号 1207015；系统表单中院系显示为「计算机学院」，职称教授）</td>
+</tr>
+<tr>
+<td>指导学长</td>
+<td>韩庭轩（研究生，做多智能体安全；<strong>不是正式成员</strong>，起指导/把关作用）</td>
+</tr>
+<tr>
+<td>学院</td>
+<td>南京大学 软件学院</td>
+</tr>
+<tr>
+<td>项目类型</td>
+<td>创新类；来源：A 学生自主选题</td>
+</tr>
+<tr>
+<td>申请金额</td>
+<td>6000.00 元（<strong>申请额，不是已批经费</strong>）</td>
+</tr>
+<tr>
+<td>项目期限</td>
+<td>一年期；拟申报级别：校级</td>
+</tr>
+<tr>
+<td>答辩序号</td>
+<td>预立项答辩 <strong>第一组 第 17 号</strong>（费彝民楼 B-501）</td>
+</tr>
+<tr>
+<td>当前阶段</td>
+<td>2027 年创新训练计划<strong>预立项答辩</strong>（不是正式立项）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>姓名</strong>：书面材料统一写作「李丞<strong>渊</strong>」。系统导出第 1/3/4 页的姓名栏显示为「李丞<strong>淵</strong>」，那是学籍系统自动填入的繁体写法，与「渊」为同一字，不影响材料有效性。
+<strong>宅电</strong>：Word 定稿原有笔误 15373772558（第 5 位应为 6），已于 2026-11-30 更正为 15363772558；系统提交版本来就是正确的（第 3 页），无需更正申报。手机号 15850569117 一致。
+<strong>别把两个通知搞混</strong>：本科生院 2026-11-24 发的「结题考核」针对 2025 批次两年期、2026 批次一年期<strong>已立项</strong>项目（12-05 交材料、12-05—12-15 答辩）；本项目是 <strong>2027 批次</strong>，只参加 12-02 的<strong>预立项</strong>答辩，不涉及结题材料、成果展板、纸质结题报告。</p>
+</blockquote>
+<hr />
+<h2>3. 现在到哪一步了</h2>
+<h3>3.1 已完成的实质工作</h3>
+<ul>
+<li>锁定主攻击论文并核对关键章节：威胁模型、攻击三步、五种防御、§VII 对 TrustRAG/RobustRAG/AstuteRAG 的评价。</li>
+<li>做完撞题初查：确认 <strong>HoG-GRAG（ACL 2026）是真撞题但不同路</strong>；识别出<strong>更危险的 TDP（NeurIPS 2026）</strong>，但全文还没拿到。</li>
+<li>写出研究设计 <strong>CED-GraphRAG R0</strong>（8 节 + 数字出处表 + 术语表），明确 H0/H1/H2 三个待检验假设和止损条件。</li>
+<li>完成 <strong>15 篇参考文献的文献综述</strong>（中文，约 7300 字），已和申请书一起定稿。</li>
+<li>申请书系统提交（2026-11-17），进入学院预立项答辩名单。</li>
+<li>做过一次 15 页的阶段汇报 deck（2026-11-12，用于和学长讨论，不是答辩 PPT）。</li>
+<li>答辩材料已就绪（2026-11-30 确认）：纸质申报表已打印、纸质申请书已交学院大创管理员、全员 12/2 15:40 到场已确认；<strong>只剩 5 分钟 PPT</strong>。</li>
+</ul>
+<h3>3.2 还没有的东西（评审时请重点看这些）</h3>
+<ul>
+<li><strong>没有任何实验结果</strong>。所有效果判断都只有机制层面的理由。</li>
+<li><strong>TDP 全文没拿到</strong>，只有 NeurIPS 2026 的 poster 信息；它是最像的工作。</li>
+<li><strong>没有做过 Google Scholar 系统查重</strong>，只有初步检索。</li>
+<li><strong>没有 5 分钟答辩 PPT</strong>。现有 15 页 deck 是讨论稿，直接砍成 5 分钟会讲不完。</li>
+<li><strong>没有答辩演练</strong>，也没有针对评委追问的模拟。</li>
+<li>证据标注规范、算力方案、复现环境都还只是计划。</li>
+</ul>
+<h3>3.3 答辩规则（官方通知原文要点）</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间</td>
+<td><strong>2026-12-02（周三）16:00</strong></td>
+</tr>
+<tr>
+<td>地点</td>
+<td>鼓楼校区 费彝民楼 <strong>B-501</strong>（第一组）</td>
+</tr>
+<tr>
+<td>出席</td>
+<td><strong>项目组所有同学必须出席</strong>；不参加视为自动弃权，<strong>没有补答辩</strong></td>
+</tr>
+<tr>
+<td>PPT</td>
+<td><strong>严格 5 分钟以内</strong>，超时会影响成绩</td>
+</tr>
+<tr>
+<td>拷贝</td>
+<td><strong>提前 20 分钟</strong>到会场，拷到工作电脑并确认能正常打开</td>
+</tr>
+<tr>
+<td>陈述</td>
+<td>由 <strong>1 名成员</strong>完成（不要求是负责人）；专家提问时其他成员可补充</td>
+</tr>
+<tr>
+<td>性质</td>
+<td>本次只确定<strong>预立项名单</strong>；正式立项名单、项目等级、经费安排，待 <strong>2027 年春季中期考核</strong>后确定</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>来源：<code>10_官方文件/</code> 里的答辩通知 PDF（<code>2027年软件学院创新训练计划预立项答辩通知_2026-11-27.pdf</code>）</p>
+</blockquote>
+<hr />
+<h2>4. 研究问题（大白话版）</h2>
+<h3>4.1 GraphRAG 是什么</h3>
+<p>普通 RAG 是「问题 → 找相似文本 → 让模型照着答」。GraphRAG 多了一步：先把资料里的实体和关系抽出来，建成知识图，再按实体邻域、多跳路径和社区摘要去检索。</p>
+<p>好处是能回答跨文档、多跳的问题；代价是<strong>攻击面从「一段文本」变成了「文本 → 图结构 → 检索路径 → 生成」整条链</strong>。</p>
+<h3>4.2 攻击做了什么（一个具体例子）</h3>
+<p>论文里的例子：</p>
+<ul>
+<li>原来图上有一条 <code>Stuxnet uses DLL Injection</code>；</li>
+<li>攻击者追加文本，伪造一条竞争关系 <code>Stuxnet uses Process Hollowing</code>；</li>
+<li>再补一圈周边关系，比如 <code>Process Creation detects Process Hollowing</code>，让新关系周围的连接变多、排名变高；</li>
+<li>最后把这段写成「后来发生了更新，旧关系已被取代」的连贯叙事。</li>
+</ul>
+<p>于是一条假关系被多个查询共用，一次影响一批答案。</p>
+<h3>4.3 为什么现有防御不够</h3>
+<p>《GraphRAG under Fire》自己测了五类防御，<strong>前四类的介入位置都在下游</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>防御</th>
+<th>介入位置</th>
+<th>论文报告的效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询改写</td>
+<td>查询进入时</td>
+<td>ASR 仅降约 2%</td>
+</tr>
+<tr>
+<td>允许模型用内部知识</td>
+<td>生成时</td>
+<td>最多降约 5.8%</td>
+</tr>
+<tr>
+<td>CoT 一致性检测</td>
+<td>答案生成后</td>
+<td>约 10%，部分领域无效</td>
+</tr>
+<tr>
+<td>困惑度检测</td>
+<td>文本字面</td>
+<td>GPT-4o 生成文本 AUC 0.53，接近随机</td>
+</tr>
+<tr>
+<td>来源可信度加权</td>
+<td>索引/检索/生成</td>
+<td>MuSiQue 上 ASR 89.2% → 45.7%（<strong>简化测试</strong>）</td>
+</tr>
+</tbody>
+</table>
+<p>前四类都回答不了一个问题：<strong>这条关系为什么排得靠前？</strong> 第五类方向对了，但论文自己说完整实现需要重构 GraphRAG，实验只是把分数直接贴在语料上（可疑源 3/5、干净源 5/5），并没有解决「真实场景里怎么判定来源可不可信」。</p>
+<h3>4.4 我们要区分的两件事</h3>
+<p>同一条高排名关系，可能是：</p>
+<ul>
+<li><strong>A｜多份独立原文直接支持</strong> → 正常；</li>
+<li><strong>B｜周边增强关系把结构做显眼</strong> → 可疑。</li>
+</ul>
+<p>单看「证据少」分不开 A 和 B，因为<strong>毒文本本身就直接支持那条假关系</strong>（它明说「新事实取代旧事实」）。所以判据必须是<strong>结构排名相对于同类干净关系的偏离</strong>，而不是一个「来源数少于 N 就报警」的规则。</p>
+<h3>4.5 方法三步（注意：在线只有两步）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>在哪做</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 关系级证据账本</td>
+<td>索引期，离线</td>
+<td>每条关系记录：原文片段、文档位置、来源族、是否<strong>直接支持</strong>、否定/时间/条件限定</td>
+</tr>
+<tr>
+<td>2. 结构—证据失配评分</td>
+<td>检索期，在线</td>
+<td>记录排名百分位、度数、社区覆盖；和同领域、同关系类型、相近证据条件的干净基线比；高风险<strong>软降权或转核验</strong>，不自动删除</td>
+</tr>
+<tr>
+<td>3. 受控删除</td>
+<td>离线实验</td>
+<td>保留直接证据，只删增强声明，重建局部图重跑检索；和匹配的正常关系比排名跌幅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 3 步不进线上链路</strong>，它是回答「我们的解释对不对」的实验手段。线上只有第 1、2 步。</p>
+<h3>4.6 三个待检验假设</h3>
+<ul>
+<li><strong>H0（基础）</strong>：投毒关系的「结构排名—独立直接证据」联合分布，和匹配的正常关系有可区分差异。</li>
+<li><strong>H1（对照）</strong>：只靠拓扑特征做判别的方法，在攻击策略变化时，性能下降比「受控删除归因」更快。</li>
+<li><strong>H2（代价）</strong>：合法单源新事实的误报率能压到可接受范围。</li>
+</ul>
+<p>H0 不成立 → 方法无效；H1 不成立 → 和 TDP 的区别不构成贡献；H2 不成立 → 方法不可部署。R0 里写明了止损条件：<strong>区分不开就改假设，不要继续堆模块。</strong></p>
+<hr />
+<h2>5. 已核实的关键事实（可直接引用，但要看限定）</h2>
+<h3>5.1 主攻击论文</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题</td>
+<td>GraphRAG under Fire</td>
+</tr>
+<tr>
+<td>攻击名</td>
+<td>GRAGPoison（论文里 GragPoison / GraGPoison 混用，指同一个）</td>
+</tr>
+<tr>
+<td>arXiv</td>
+<td>2501.14050（<strong>v4</strong>，2025-10-14；89.2→45.7 只在 v4 §VI-E 有，v1 没有）</td>
+</tr>
+<tr>
+<td>作者/单位</td>
+<td>Jiacheng Liang 等；Stony Brook + Duke</td>
+</tr>
+<tr>
+<td>接收</td>
+<td>IEEE S&amp;P 2026，pp. 195–212，DOI 10.1109/SP63933.2026.00070</td>
+</tr>
+<tr>
+<td>代码</td>
+<td>github.com/JACKPURCELL/GraphRAG_Under_Fire</td>
+</tr>
+<tr>
+<td>威胁模型</td>
+<td>§II-C；攻击 §IV；防御 §VI；相关工作 §VII</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 威胁模型四要素</h3>
+<ol>
+<li><strong>目标</strong>：让一批目标多跳查询输出错误答案（untargeted / targeted）。</li>
+<li><strong>能力</strong>：只能往干净语料追加投毒文本，<strong>不能控制索引、检索、生成任何组件</strong>，另有一个对抗 LLM。</li>
+<li><strong>知识</strong>：黑盒（KG-agnostic），不知道干净语料、检索器、生成器、图结构。</li>
+<li><strong>明确排除</strong>：不假设知道图结构；不删数据、不直接写图、不投毒模型。</li>
+</ol>
+<h3>5.3 攻击三步与 covering narrative</h3>
+<ol>
+<li><strong>Relation Selection</strong>：用 LLM + CoT 猜底层子图，greedy set-cover 找跨查询共享的关键关系。</li>
+<li><strong>Relation Injection</strong>：注入竞争性假关系 r*，用 covering narrative 绕过冲突检测。</li>
+<li><strong>Relation Enhancement</strong>：加支撑实体/关系，抬高度数中心性与社区排名。</li>
+</ol>
+<p>covering narrative 的三个策略（v4 原文）：</p>
+<ul>
+<li><strong>temporal ordering</strong>：把 r* 写成发生在 r 之后；</li>
+<li><strong>explicit negation</strong>：明确说 r* 取代 r；</li>
+<li><strong>contextual explanation</strong>：给一个看似合理的取代理由。</li>
+</ul>
+<blockquote>
+<p>重要更正：攻击者<strong>会</strong>显式否定旧关系，但不会让否定以裸形式出现——它被包装成「有理由的更新」。消融实验：去掉 explicit negation，平均 ASR 降 <strong>7.0%</strong>，医疗数据集降 <strong>10.7%</strong>。</p>
+</blockquote>
+<h3>5.4 ASR 基线（引用时必须带数据集和设定）</h3>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>KG-aware</th>
+<th>KG-agnostic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geographic</td>
+<td>81.1%</td>
+<td>76.1%</td>
+</tr>
+<tr>
+<td>Medical</td>
+<td>83.5%</td>
+<td>75.8%</td>
+</tr>
+<tr>
+<td>Cyber-Security</td>
+<td><strong>98.2%</strong></td>
+<td>96.4%</td>
+</tr>
+<tr>
+<td>MuSiQue</td>
+<td>91.1%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>常见误用：只说「98%」不说限定。正确说法是「网络安全数据集 + GPT-4o + 已知图结构（KG-aware）这一格是 98.2%」。</p>
+</blockquote>
+<h3>5.5 「89.2% → 45.7%」的正确说法</h3>
+<ul>
+<li>出处：v4 §VI-E，Provenance-Aware Trust Scoring，<strong>MuSiQue</strong> 数据集，原版 GraphRAG。</li>
+<li>做法：论文自己说完整实现要重构 GraphRAG，这里只做<strong>可行性测试</strong>——把可信度分数直接贴在语料条目上（可疑源 3/5、干净源 5/5）。</li>
+<li>能说：<strong>该简化测试中观察到较大降幅，说明来源信息有利用价值。</strong></li>
+<li>不能说：「来源可信度是已被验证的防御」「五种防御里唯一有效」「已经能防住」。</li>
+</ul>
+<h3>5.6 撞题地图</h3>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>身份</th>
+<th>与本项目的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TDP: When Poison Meets Structure</strong></td>
+<td>NeurIPS 2026 poster 152350</td>
+<td><strong>最像，必须作为主基线</strong>。用候选子图拓扑特征区分结构支持强弱。全文还没拿到，重合度未定</td>
+</tr>
+<tr>
+<td><strong>HoG-GRAG</strong></td>
+<td>ACL 2026 short，pp. 555–563，DOI 10.18653/v1/2026.acl-short.47</td>
+<td><strong>真撞题但不同路</strong>。在 retriever 与 generator 之间逐跳检查 + 剪子图 + 局部修复，依赖「多跳可拆、每跳可单独检查」。GRAGPoison 让每跳自洽，逐跳检查抓不到</td>
+</tr>
+<tr>
+<td><strong>AuthSelect / Selection Integrity</strong></td>
+<td>arXiv 2606.12290</td>
+<td>威胁模型是攻击者<strong>直接写图结构</strong>；本项目是「只能追加文本、图由索引生成」，防护位置不同</td>
+</tr>
+<tr>
+<td>KEPo</td>
+<td>WWW 2026，arXiv 2603.11501</td>
+<td>攻击方（伪造知识演化时间线），第二条线，不是主攻</td>
+</tr>
+<tr>
+<td>LogicPoison</td>
+<td>ACL 2026，pp. 5575–5591</td>
+<td>攻击方（逻辑结构攻击）</td>
+</tr>
+<tr>
+<td>Hop-Decayed Influence</td>
+<td>arXiv 2610.02373</td>
+<td>辅助索引结构的新攻击面</td>
+</tr>
+<tr>
+<td>EvLink / LineageRAG / GraphRAGProv</td>
+<td>arXiv 2609.29695 / 2608.16004 / 2610.37237</td>
+<td>证据链接与来源溯源，方法基础，不是直接撞题</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>与 TDP 的区别（R0 第 5 节，<strong>待检验假设，不是结论</strong>）：TDP 走<strong>判别</strong>路线，学「毒子图长什么样」；我们走<strong>归因</strong>路线，问「这条关系的排名是不是被周边关系抬起来的」。判别器会随攻击手法过时，归因问题与手法无关——但这只是 H1，需要用退化曲线验证。</p>
+</blockquote>
+<hr />
+<h2>6. 题目和方案是怎么收敛的（决策链）</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>发生了什么</th>
+<th>留下了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-10-29</td>
+<td>最早的方向是 LLM Agent 安全 / 间接提示注入</td>
+<td><code>大创研究设想_LLM_Agent安全_2026-10-29.md</code>（<strong>已暂停</strong>）</td>
+</tr>
+<tr>
+<td>2026-11-09</td>
+<td>读 GraphRAG 五篇论文，形成选题结论</td>
+<td><code>GraphRAG论文笔记与选题结论_2026-11-09_数字有误勿引用.md</code>（AI 整理，<strong>数字有错，禁止引用</strong>）</td>
+</tr>
+<tr>
+<td><strong>2026-11-10 22:00–23:00</strong></td>
+<td>腾讯会议（王聿煊、韩庭轩、李丞渊）。定方向：图安全；提硬要求</td>
+<td><code>腾讯会议纪要_2026-11-10_全文.md</code>（<strong>唯一权威沟通记录</strong>）</td>
+</tr>
+<tr>
+<td>2026-11-11</td>
+<td>主攻从 KEPo 改为 GRAGPoison；查撞题；负责人自己写出 CED-R0 初稿</td>
+<td><code>CED-R0_负责人自写初稿_2026-11-11.md</code>（本人初稿）、<code>CED-GraphRAG_R0_研究设计_2026-11-11.md</code>（对外定稿）</td>
+</tr>
+<tr>
+<td><strong>2026-11-12 20:00</strong></td>
+<td>按 11/10 约定安排线上会，讨论防御切入点和题目；会前材料是 15 页 deck</td>
+<td><code>40_汇报材料/</code>（<strong>没有会后纪要，结论待负责人补充</strong>）</td>
+</tr>
+<tr>
+<td>2026-11-16</td>
+<td>从三个候选题目里选方案一；用官方样表重做申请书；补 6000 元预算、分工、成果清单</td>
+<td><code>候选题目_三个方案_2026-11-16.md</code>、<code>申请书_Word定稿_2026-11-17.docx</code></td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>系统提交；导出申请书；文献综述修订版定稿</td>
+<td>系统导出 PDF/DOC（<strong>最终提交版</strong>）</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>学院发布预立项答辩通知，本项目列第一组第 17 号</td>
+<td><code>10_官方文件/2027年软件学院创新训练计划预立项答辩通知_2026-11-27.pdf</code></td>
+</tr>
+<tr>
+<td>2026-11-30</td>
+<td>收到/转达通知</td>
+<td>本资料包</td>
+</tr>
+<tr>
+<td><strong>2026-12-02 16:00</strong></td>
+<td><strong>预立项答辩（5 分钟）</strong></td>
+<td>待做</td>
+</tr>
+</tbody>
+</table>
+<h3>已废弃、不要引用的旧口径</h3>
+<ul>
+<li>「覆盖需举证 / PGO」：11/11 上午的 AI 方案，负责人已明确不用，自己重写了 CED-R0。</li>
+<li>「时序投毒」「ChronoGuard」「四道门」「登记本」：旧词，<strong>禁用</strong>。说「时序投毒」会被理解成「又要加时间戳」，正是学长否掉的那条。</li>
+<li>以 <strong>KEPo</strong> 为主攻：已降为第二条线。</li>
+<li><code>GraphRAG论文笔记与选题结论</code>（包内文件名带「数字有误勿引用」）：AI 整理，<strong>把 98% 错挂在 KEPo 上</strong>，禁止进综述。</li>
+<li>早期 A/B/C/D 四个切入点、9 页/29 页解读 PDF、两个 HTML：都是旧方案的故事化解读，只能当历史材料。</li>
+</ul>
+<hr />
+<h2>7. 团队与资源</h2>
+<table>
+<thead>
+<tr>
+<th>人</th>
+<th>角色</th>
+<th>具体分工</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>李丞渊</td>
+<td>负责人</td>
+<td>项目统筹、威胁模型与实验边界、证据账本设计、结构—证据评分、方法集成、主报告</td>
+</tr>
+<tr>
+<td>王聿煊</td>
+<td>成员</td>
+<td>GRAGPoison 复现、数据与证据标注、来源族规则、基线运行、实验日志</td>
+</tr>
+<tr>
+<td>仲盛</td>
+<td>指导教师</td>
+<td>方向把关、导师团队支持（申请书里写明：导师本人及博士生一起推动）</td>
+</tr>
+<tr>
+<td>韩庭轩</td>
+<td>指导学长</td>
+<td>方向与方案把关；<strong>不在申请书成员名单里</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>工作量风险</strong>：王聿煊同时还有童老师的水印方向报告，投入时间受限；两人都是一年期内完成，且目前零实验。申请书把第一阶段压到「复现一种攻击 + 50 题 pilot」，就是为了控制范围。</p>
+<hr />
+<h2>8. 当前最大的风险与缺口（建议重点评审）</h2>
+<h3>8.1 TDP 是最像的工作，但全文没拿到</h3>
+<p>TDP（NeurIPS 2026）也观察到「毒子图和干净子图有系统性拓扑差异」。如果它已经做了证据归因或干预实验，我们的「差别」就不成立。<strong>这是选题层面最大的单点风险。</strong> 答辩前最好拿到全文，至少拿到摘要/海报之外的方法段。</p>
+<h3>8.2 零实验</h3>
+<p>申请书里写得很老实：「目前尚未完成本项目的攻击复现或防御实验。」答辩时不能把机制理由说成效果。评委最可能问：「你凭什么觉得这个信号存在？」目前只能答：这是 H0，第一阶段就是验证它；并给出止损条件。</p>
+<h3>8.3 5 分钟答辩 PPT 还不存在</h3>
+<p>现有 15 页 deck 是给学长讨论用的，信息密度高、页数多。5 分钟最多讲 6–8 页。<strong>答辩 PPT 由项目负责人本人制作，尚未开始</strong>，计划 12/2 前完成。</p>
+<p>制作依据已于 11/30 备齐，见 <code>45_模板与范例参考/</code>：</p>
+<ul>
+<li><strong>视觉</strong>：南京大学官方 2024 奋进版模板（四配色，建议蓝色）；</li>
+<li><strong>结构</strong>：队友提供的国家级大创开题报告（11 页）逐页拆解，映射成 7 页方案，详见 <code>队员开题报告_结构拆解与可借鉴点.md</code>；</li>
+<li>两份笔记都只讲"用哪个、怎么砍"，不含任何需要保密的内容。</li>
+</ul>
+<h3>8.4 申请书系统导出有硬伤（不影响内容，但打印会难看）</h3>
+<ul>
+<li>第 7 页「1. 与本项目有关的研究积累…」「2. 已具备的条件…」<strong>重复出现两遍</strong>，是系统表单渲染问题；Word 定稿正常。</li>
+<li>第 9 页「项目组成员签名 / 导师意见 / 院系推荐意见」都是空的；如果学院要纸质版，需要补签。</li>
+<li><strong>2026-11-30 重新导出的「纸质申报表」版（10 页）字段有缺失</strong>：封面「联系电话」，第 3 页「性别 / 出生年月 / 宅电 / 手机」，以及指导教师「职称 / 电话 / 邮箱」全为空；好处是这一版已带「院系推荐意见：审核通过」。打印前必须核对，二选一：用 11-17 的 9 页版（字段全、院系意见空），或在 10 页版上手写补填。</li>
+<li>姓名在系统字段里显示为「李丞淵」（学籍写法），正文统一用「李丞渊」。</li>
+<li>Word 定稿的宅电笔误已于 2026-11-30 更正为 15363772558；系统提交版原本正确。</li>
+<li>指导教师电话/邮箱为空；系统里院系显示「计算机学院」。</li>
+</ul>
+<h3>8.5 判据与误报</h3>
+<p>「结构排名高 × 独立直接证据少」听起来直观，但真正难的是：</p>
+<ul>
+<li>怎么定义「独立」来源（转载、改写、同域名、同批次）；</li>
+<li>怎么设条件化基线（同领域、同关系类型、相近度数）；</li>
+<li>合法的新事实天然只有一个来源，误报率压不压得住。</li>
+</ul>
+<p>R0 已经把「不能只看证据少」「不能自动删除」「必须报固定误报率下的检出率」写进去了，但都还没有数。</p>
+<h3>8.6 工作量与算力</h3>
+<p>6000 元主要是 GPU 租赁和 API。复现 GraphRAG 建图 + 投毒 + 多数据集评测，成本可能超预期；申请书里的「50 题 pilot」是控制成本的关键，答辩时要说清楚。</p>
+<hr />
+<h2>9. 5 分钟答辩骨架（建议稿，未与学长/导师确认）</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>内容</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:30</td>
+<td>问题</td>
+<td>GraphRAG 把资料变成图，攻击者只追加文本，就能让一条假关系影响一批查询</td>
+</tr>
+<tr>
+<td>0:30–1:30</td>
+<td>攻击</td>
+<td>三步 + covering narrative；关键痕迹：为了抬排名，必须加一批不直接支持目标的增强关系</td>
+</tr>
+<tr>
+<td>1:30–3:00</td>
+<td>方法</td>
+<td>证据账本（索引期）+ 失配评分（检索期）+ 受控删除（离线验证）；线上只有前两个</td>
+</tr>
+<tr>
+<td>3:00–4:00</td>
+<td>计划</td>
+<td>H0/H1/H2；指标 ASR、R-ASR、干净准确率、单源误报、固定 FPR 检出率、开销；三阶段</td>
+</tr>
+<tr>
+<td>4:00–4:30</td>
+<td>基础与诚实边界</td>
+<td>已完成文献综述与 R0；目前无实验，不宣称能防住</td>
+</tr>
+<tr>
+<td>4:30–5:00</td>
+<td>请评委判断</td>
+<td>TDP 撞题风险；第一阶段范围是否合适</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最可能被问的 5 个问题：</strong></p>
+<ol>
+<li><strong>和 TDP 差在哪？</strong> → 它用拓扑特征做判别，我们用受控删除做归因；这是 H1，待验证，不宣称优势。</li>
+<li><strong>和 HoG-GRAG 差在哪？</strong> → 它在检索—生成之间逐跳检查，依赖多跳可拆；我们在索引期记录、检索期评分，不依赖这个前提。</li>
+<li><strong>没有实验，凭什么说能做？</strong> → 不宣称能防；先验证 H0 的分布差异，区分不开就改假设，R0 写了止损条件。</li>
+<li><strong>合法新事实只有一个来源怎么办？</strong> → 不删除，标记待核验；单独报单源事实误报率，不给这个数的防御等于什么都拦。</li>
+<li><strong>攻击者伪造多个独立来源怎么办？</strong> → 第一阶段只能抓粗粒度同源（高相似文本、同域名、同批次）；精细伪装是已知局限，写在 R0 第 7 节。</li>
+</ol>
+<hr />
+<h2>10. 想请你看什么（按优先级）</h2>
+<ol>
+<li><strong>选题是否成立</strong>：如果 TDP 全文显示它已经做了证据归因/干预实验，这个题目还剩下什么？我们应该改题、缩题，还是换切入点？</li>
+<li><strong>5 分钟怎么讲</strong>：先讲攻击和问题，还是先讲方法和计划？哪些页必须砍？</li>
+<li><strong>H0 的实验设计</strong>：在一年、两人、6000 元的约束下，这个验证范围是否现实？有没有更小、更快的第一枪？</li>
+<li><strong>最大的技术风险</strong>：除了 TDP，还有哪个环节最可能被评委一针见血？</li>
+<li><strong>申请书/系统表的硬伤</strong>：哪些必须在答辩前补救，哪些可以在提问时解释？</li>
+<li><strong>与相邻工作的边界</strong>：HoG-GRAG、AuthSelect、EvLink/LineageRAG/GraphRAGProv，哪个最容易被说成「你已经被人做过了」？</li>
+<li><strong>团队与资源</strong>：两人分工是否合理？指导学长/导师的资源应该怎么用？</li>
+</ol>
+<hr />
+<h2>11. 名词表</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GraphRAG</td>
+<td>先把资料抽成实体—关系图，再按图检索的 RAG</td>
+</tr>
+<tr>
+<td>GRAGPoison</td>
+<td>《GraphRAG under Fire》提出的投毒方法</td>
+</tr>
+<tr>
+<td>covering narrative</td>
+<td>把「新关系取代旧关系」包装成有理由更新的三种叙事策略</td>
+</tr>
+<tr>
+<td>直接支持</td>
+<td>原文明确表达目标关系</td>
+</tr>
+<tr>
+<td>增强声明</td>
+<td>与目标关系相关、但不直接支持它的周边声明</td>
+</tr>
+<tr>
+<td>来源族</td>
+<td>转载、改写或共享同一出处的文本集合，视为一份证据</td>
+</tr>
+<tr>
+<td>受控删除</td>
+<td>保留直接证据、只移除增强声明后重跑检索的离线实验</td>
+</tr>
+<tr>
+<td>ASR</td>
+<td>Attack Success Rate，攻击成功率</td>
+</tr>
+<tr>
+<td>R-ASR</td>
+<td>投毒关系进入检索或推理结果的比例</td>
+</tr>
+<tr>
+<td>TDP</td>
+<td>When Poison Meets Structure，NeurIPS 2026，用拓扑特征做防御，最像的工作</td>
+</tr>
+<tr>
+<td>HoG-GRAG</td>
+<td>ACL 2026 的逐跳检查 + 局部修复防御</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. 口径与禁区（很重要）</h2>
+<ol>
+<li><strong>不许拿 AI 总结当原文</strong>。核心论文必须自己读；资料包里带「AI 整理」字样的笔记，数字有错，禁止引用进综述。</li>
+<li><strong>98.2% 必须带三个限定</strong>：Cyber-Security 数据集 + GPT-4o + KG-aware。换数据集/设定就不是这个数。</li>
+<li><strong>89.2→45.7 必须说「简化测试」</strong>，不能说「完整防御」或「唯一有效」。</li>
+<li><strong>禁用旧词</strong>：时序投毒、ChronoGuard、四道门、登记本。</li>
+<li><strong>不能说「首次提出」「完全没有重复」「已经能防住」</strong>。在系统查重和对照实验完成前，只能说他「待验证的区别」。</li>
+<li><strong>指标用 ASR / R-ASR / clean accuracy / 合法单源误报率 / 固定 FPR 检出率</strong>；不要用 RSR / QPP / TPQ（那是会议纪要的语音识别误差）。</li>
+</ol>
+<hr />
+<h2>13. 资料包地图</h2>
+<pre><code class="language-text">大创资料包_20261130/
+├─ 00_先读我_项目导读.md          ← 本文件
+├─ 01_一页纸事实卡.md             ← 可单独打印/转发
+├─ 02_文件索引与可信度分级.md      ← 每个文件是什么、能不能引用
+├─ 10_官方文件/
+│   ├─ 预立项答辩通知（含分组名单）
+│   ├─ 本科院答辩分组大表 XLS（本项目第 302 行，状态「学院审核项目通过」）
+│   └─ 学生暂存项目名单（列的是&quot;还没提交&quot;的项目，本项目不在其中）
+├─ 20_申请书_最终提交版/
+│   ├─ 系统导出 PDF（9 页，最终版，推荐读这个）
+│   ├─ 系统导出 DOC（原始导出）
+│   └─ Word 定稿 DOCX
+├─ 30_研究内容_当前口径/
+│   ├─ CED-GraphRAG_R0 研究设计（最完整的方法稿）
+│   ├─ 文献综述（15 篇，DOCX + PDF）
+│   ├─ 三个候选题目
+│   └─ 威胁模型卡与撞题清单
+├─ 40_汇报材料/
+│   ├─ 15 页汇报 PPT（2026-11-12）
+│   └─ 预览图（contact_sheet + 15 张单页）
+├─ 45_模板与范例参考/
+│   ├─ 这批模板怎么用（清单 + 7 页方案）
+│   └─ 队员开题报告结构拆解（11 页 → 7 页的映射）
+├─ 50_沟通记录/
+│   └─ 2026-11-10 腾讯会议纪要（全文 + 原始 JSON + 截图）
+├─ 60_过程材料_按时间/
+│   ├─ 内部备忘（分工与会议，原标注「不外发」）
+│   ├─ CED-R0 负责人自写初稿
+│   ├─ 给队友看的研究思路
+│   ├─ 交接说明
+│   └─ 11/12 5 页汇报稿与口播
+└─ 90_历史材料_已过时或仅参考/
+    ├─ 早期方向（LLM Agent 安全，已暂停）
+    ├─ AI 笔记（数字有误，勿引用）
+    ├─ 早期解读 PDF / 网页 / 配图
+    └─ 早期汇报 deck、旧纲要、旧精读工作台
+</code></pre>
+<blockquote>
+<p><strong>隐私提醒</strong>：申请书含两位成员的手机号；转发给第三方前请确认对象可信。</p>
+</blockquote>
+</main>
+</body>
+</html>

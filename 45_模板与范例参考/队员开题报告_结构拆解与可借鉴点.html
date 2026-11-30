@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>队员开题报告结构拆解｜2027 大创 GraphRAG 投毒防御</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f4f7; color:#1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height:1.78; font-size:15px; }
+main { max-width: 1000px; margin: 28px auto 60px; background:#fff; padding: 46px 58px 64px;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); border-radius: 10px; }
+nav { max-width:1000px; margin:18px auto -10px; padding:0 8px; font-size:13px; color:#57606a; }
+nav a { color:#0969da; text-decoration:none; margin-right:14px; }
+nav a:hover { text-decoration:underline; }
+h1 { font-size:30px; line-height:1.35; border-bottom:2px solid #d8dee4; padding-bottom:12px; margin:0 0 18px; }
+h2 { font-size:21px; margin:38px 0 14px; padding-bottom:6px; border-bottom:1px solid #e7ebef; }
+h3 { font-size:17px; margin:26px 0 10px; }
+p { margin:10px 0; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:13.5px; }
+th, td { border:1px solid #d0d7de; padding:7px 10px; vertical-align:top; text-align:left; }
+th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fcfcfd; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:90%; }
+pre { background:#f6f8fa; padding:16px 18px; border-radius:8px; overflow:auto; border:1px solid #e7ebef; }
+pre code { background:none; padding:0; }
+blockquote { margin:16px 0; padding:8px 18px; border-left:4px solid #cfd8e3; background:#fafbfc; color:#57606a; }
+blockquote p { margin:6px 0; }
+hr { border:0; border-top:1px solid #e7ebef; margin:32px 0; }
+a { color:#0969da; }
+strong { font-weight:600; }
+@media print { body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0} nav{display:none} }
+</style>
+</head>
+<body>
+<nav><strong>资料包导航：</strong><a href="../index.html">项目导读</a><a href="../01_一页纸事实卡.html">一页纸事实卡</a><a href="../02_文件索引与可信度分级.html">文件索引</a><a href="../45_模板与范例参考/00_这批模板怎么用.html">模板用法</a><span style="color:#8c959f">（本页可直接打印或另存为 PDF）</span></nav>
+<main>
+<h1>国家级大创开题报告：结构拆解与可借鉴点</h1>
+<blockquote>
+<p>参考对象：<code>3_国家级大创开题报告_队员提供/复合飞行器跨介质飞行控制与视觉算法研究.pptx</code>
+规模：<strong>11 页，16:9（12192000 × 6858000 EMU）</strong>，纯图形化排版，全篇只有 1 张表格（预算页），无图表对象。
+性质：这是一份<strong>国家级大创开题/立项答辩</strong>用的成品，不是模板，所以它反映的是"评委实际看到什么"，参考价值高于任何模板。</p>
+</blockquote>
+<hr />
+<h2>一、逐页骨架</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>页面角色</th>
+<th>内容组织方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>封面</td>
+<td>项目名 + 「XX 小组」+ 团队成员 4 人 + 指导教师</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>项目背景与行业痛点</td>
+<td>先一句背景（行业提出更高要求），再<strong>三段并列痛点</strong>，每段 = 小标题 + 一句解释</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>解决方案</td>
+<td><strong>一句话核心思想</strong> + 空 / 水中 / 壁面 三态示意图</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>技术点一：跨介质飞行控制</td>
+<td>左「核心挑战与策略」两条（介质转换、统一控制），右三个硬件模块（飞行平台、吸附、水下推进）</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>技术点二：智能视觉算法</td>
+<td><strong>完整流程图</strong>：开始 → 双目输入 → YOLO 检测 + SLAM 重建 → 决策与输出 → 上层应用</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>现阶段成果（硬件）</td>
+<td>已实现的硬件功能 + 已实现的软件能力，两栏</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>现阶段成果（续）</td>
+<td>列两个<strong>带数字的技术难点</strong>：水的黏性系数约为空气 60 倍；气-水界面密度差约 800 倍</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>后续安排</td>
+<td>一句总起（围绕两个重点）+ 两个方向</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>团队组成及分工</td>
+<td>4 人，<strong>每人一段具体动作</strong>，不写头衔</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>项目预算</td>
+<td><strong>表格</strong>：开支科目 / 主要用途 / 预算金额，科目细到二级，总额 10000 元</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>致谢</td>
+<td>「请各位老师批评指正！」+ 项目名 + 成员 + 指导教师</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整体节奏</strong>：背景 → 方案 → 两个技术点 → 成果 → 计划 → 团队 → 预算 → 致谢。
+这是"<strong>问题—方案—证据—保障</strong>"四段式，评委只需要跟着这个顺序就能判断"值不值得给钱"。</p>
+<hr />
+<h2>二、八条可以直接借的手法</h2>
+<h3>1. 痛点写成"三段并列"，不写成一堆句子</h3>
+<p>P2 的三个痛点是平行的三块，每块都有独立小标题（组合部署设备割裂 / 传统探测存在盲区 / 续航与隐蔽性差），下面各挂一句解释。
+→ <strong>视觉上形成三栏，评委 3 秒扫完。</strong></p>
+<h3>2. 用具体数字砸难度，而不是形容词</h3>
+<p>P7 没有说"水下控制很难"，而是给出：<strong>黏性系数约空气的 60 倍、密度相差约 800 倍</strong>。
+→ 数字让"难"变得可验证。<strong>这是全篇最值得学的一页。</strong></p>
+<h3>3. 解决方案压缩成一句话 + 一张示意图</h3>
+<p>P3 的核心句是「研制一款集飞行、爬壁、潜水于一体的跨介质机器人」，配一张三态图，没有第二段文字。
+→ 一句话能被评委记住、被复述，这决定了他讨论你时怎么说。</p>
+<h3>4. 技术页左右分栏：左讲"挑战与策略"，右讲"模块"</h3>
+<p>P4 的左边是抽象方法（介质转换、统一控制），右边是具体实现（飞行平台、吸附方案、水下推进）。
+→ <strong>抽象与具体同页并列，既不空洞也不琐碎。</strong></p>
+<h3>5. 算法用流程图，不用文字描述</h3>
+<p>P5 是一条完整链路：输入 → 两个处理模块 → 决策输出 → 上层应用，每个框里只有 2–6 个字。
+→ 流程图的信息密度是文字的 3 倍以上，且不需要念。</p>
+<h3>6. 团队分工写"动作"，不写"负责 XX 模块"</h3>
+<p>P9 的写法是「基于自适应变模态需求搭建动力系统与控制系统的硬件连接，优化动力预加载策略的代码实现」这种颗粒度，而不是「负责硬件」。
+→ 具体的动作说明团队真的想清楚了；写头衔反而显得空。</p>
+<h3>7. 预算做成表格，科目细到二级</h3>
+<p>P10 按「业务费（含计算/能源/差旅/文献/出版）→ 仪器设备购置费 → 实验装置试制费 → 材料费」分层，每一项都写了"主要用途"。
+→ 答辩时被问"钱怎么花"，直接把这一页翻回去。</p>
+<h3>8. 致谢页重复一遍项目名和人员</h3>
+<p>P11 不只是"谢谢"，还把项目名、成员、指导教师再写一遍。
+→ 评委一天看十几个项目，最后一眼看到的应该是你的项目名。</p>
+<hr />
+<h2>三、映射到我们的 5 分钟版</h2>
+<p>队员那份是<strong>开题报告</strong>，篇幅宽松（估计 8–10 分钟）。我们只有 <strong>5 分钟、约 900–1100 字</strong>，必须砍。</p>
+<table>
+<thead>
+<tr>
+<th>队员的页</th>
+<th>我们要不要</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 封面</td>
+<td>✅ 要</td>
+<td>保留：项目名 + 2 名成员 + 指导教师仲盛</td>
+</tr>
+<tr>
+<td>P2 背景与痛点</td>
+<td>✅ 要，且是全篇重点</td>
+<td>压缩成一页，三段并列保留，但每段压到 12 字以内</td>
+</tr>
+<tr>
+<td>P3 解决方案</td>
+<td>✅ 要</td>
+<td>一句话核心思想 + 一张三步示意图</td>
+</tr>
+<tr>
+<td>P4 技术点一</td>
+<td>✅ 合并</td>
+<td>与 P5 合成<strong>一页方法页</strong>（我们只有一个方法，不需要两个技术点页）</td>
+</tr>
+<tr>
+<td>P5 技术点二</td>
+<td>✅ 合并</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>P6 现阶段成果</td>
+<td>❌ <strong>没有</strong></td>
+<td>我们零实验，这页必须换成「<strong>已有基础</strong>」：读过什么、复现了什么、和谁讨论过</td>
+</tr>
+<tr>
+<td>P7 技术难点（数字）</td>
+<td>✅ 要，换个用法</td>
+<td>我们的数字是：<strong>5 类现有防御、其中 4 类在下游</strong>；<strong>TDP 只判拓扑、不查来源</strong></td>
+</tr>
+<tr>
+<td>P8 后续安排</td>
+<td>✅ 要</td>
+<td>一年三个阶段：1–4 月复现 + pilot，5–8 月主实验，9–12 月消融与成文</td>
+</tr>
+<tr>
+<td>P9 团队分工</td>
+<td>⚠️ 压缩</td>
+<td>我们只有 2 人，压成一行，不单独占页</td>
+</tr>
+<tr>
+<td>P10 预算</td>
+<td>⚠️ 可选</td>
+<td>5 分钟里可以不放；被问到再口头答（6000 元，算力为主）</td>
+</tr>
+<tr>
+<td>P11 致谢</td>
+<td>✅ 要</td>
+<td>5 秒，别超过一句</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：11 页 → 7 页。</strong> 砍掉"成果页（改成已有基础）""第二个技术点页""预算页""独立分工页"，把省下的时间给"问题"和"方法"。</p>
+<hr />
+<h2>四、不要照抄的地方</h2>
+<ol>
+<li><strong>它有成果，我们没有。</strong> P6/P7 是"现阶段成果"，靠的是已经飞起来、爬上去的实物。我们对应的位置只能写"已完成的工作"，绝不能暗示有实验结果——评委一问就穿。</li>
+<li><strong>它的 P6 和 P7 标题都写「现阶段成果」，P7 实际讲的是技术难点</strong>，属于标题没改干净。这个瑕疵提醒我们：<strong>每页标题必须和内容对得上</strong>，否则评委会以为你放错页。</li>
+<li><strong>它的视觉是通用模板风格，不是南大风格。</strong> 我们按你的要求：<strong>视觉用南大 2024 奋进版，结构用这一份</strong>。</li>
+<li><strong>它的预算总额是 10000 元，我们是 6000 元</strong>，别把数字抄过来。</li>
+<li><strong>它有 4 名成员，我们 2 名</strong>（李丞渊、王聿煊），分工页要重写。</li>
+</ol>
+<hr />
+<h2>五、如果只记三件事</h2>
+<ol>
+<li><strong>痛点用三段并列 + 数字支撑</strong>（学 P2 + P7）。</li>
+<li><strong>方法一句话 + 一张流程图</strong>（学 P3 + P5）。</li>
+<li><strong>没有成果就写已有基础，绝不编</strong>（P6 的反面教材）。</li>
+</ol>
+</main>
+</body>
+</html>

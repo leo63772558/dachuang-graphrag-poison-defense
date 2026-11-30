@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文件索引｜2027 大创 GraphRAG 投毒防御</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f4f7; color:#1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height:1.78; font-size:15px; }
+main { max-width: 1000px; margin: 28px auto 60px; background:#fff; padding: 46px 58px 64px;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); border-radius: 10px; }
+nav { max-width:1000px; margin:18px auto -10px; padding:0 8px; font-size:13px; color:#57606a; }
+nav a { color:#0969da; text-decoration:none; margin-right:14px; }
+nav a:hover { text-decoration:underline; }
+h1 { font-size:30px; line-height:1.35; border-bottom:2px solid #d8dee4; padding-bottom:12px; margin:0 0 18px; }
+h2 { font-size:21px; margin:38px 0 14px; padding-bottom:6px; border-bottom:1px solid #e7ebef; }
+h3 { font-size:17px; margin:26px 0 10px; }
+p { margin:10px 0; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:13.5px; }
+th, td { border:1px solid #d0d7de; padding:7px 10px; vertical-align:top; text-align:left; }
+th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fcfcfd; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:90%; }
+pre { background:#f6f8fa; padding:16px 18px; border-radius:8px; overflow:auto; border:1px solid #e7ebef; }
+pre code { background:none; padding:0; }
+blockquote { margin:16px 0; padding:8px 18px; border-left:4px solid #cfd8e3; background:#fafbfc; color:#57606a; }
+blockquote p { margin:6px 0; }
+hr { border:0; border-top:1px solid #e7ebef; margin:32px 0; }
+a { color:#0969da; }
+strong { font-weight:600; }
+@media print { body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0} nav{display:none} }
+</style>
+</head>
+<body>
+<nav><strong>资料包导航：</strong><a href="index.html">项目导读</a><a href="01_一页纸事实卡.html">一页纸事实卡</a><a href="02_文件索引与可信度分级.html">文件索引</a><a href="45_模板与范例参考/00_这批模板怎么用.html">模板用法</a><span style="color:#8c959f">（本页可直接打印或另存为 PDF）</span></nav>
+<main>
+<h1>文件索引与可信度分级</h1>
+<blockquote>
+<p>共 48 份材料 + 3 份导读文件。分级只表示「能不能直接拿来引用/对外讲」，不代表文件质量。</p>
+<ul>
+<li><strong>A｜权威</strong>：官方文件、系统导出、已核对原文的事实、定稿研究设计。可直接引用。</li>
+<li><strong>B｜过程稿</strong>：当时有用、现在仍可参考，但可能被后续版本取代。引用前先对照 A 级。</li>
+<li><strong>C｜历史材料</strong>：已过时、已暂停或含已知错误。<strong>只用于了解过程，不要引用其中的结论和数字。</strong></li>
+</ul>
+</blockquote>
+<hr />
+<h2>10_官方文件</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2027年软件学院创新训练计划预立项答辩通知_2026-11-27.pdf</code></td>
+<td>学院官方答辩通知，含 4 组 65 个项目的分组名单</td>
+<td><strong>A</strong></td>
+<td>本项目：第一组第 17 号，B-501。5 分钟、全员出席、提前 20 分钟拷贝</td>
+</tr>
+<tr>
+<td><code>2027年预立项答辩分组安排_南京校区_2026-11-20.xls</code></td>
+<td>本科生院官方分组大表（南京校区 689 条，含状态列）</td>
+<td><strong>A</strong></td>
+<td>本项目在第 302 行，状态「<strong>学院审核项目通过</strong>」——这是「已提交且学院已审」的官方证据</td>
+</tr>
+<tr>
+<td><code>2027年软件学院创新训练计划学生暂存项目名单.pdf</code></td>
+<td>学院「学生暂存项目」名单，2 页</td>
+<td><strong>C（背景）</strong></td>
+<td>这份名单列的是<strong>还没提交</strong>的项目；<strong>本项目不在其中，等于已提交</strong>（与上面的「学院审核通过」互证）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>未包含：学院最初的申报通知/管理办法原文（资料里没有）。如评审需要，可向学院或本科生院索取。</p>
+</blockquote>
+<hr />
+<h2>20_申请书_最终提交版</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>系统导出_申请书_最终版_2026-11-17.pdf</code></td>
+<td>系统导出的最终申请书，9 页</td>
+<td><strong>A</strong></td>
+<td><strong>推荐读这份</strong>。含 6000 元预算、分工、成果清单、进度安排</td>
+</tr>
+<tr>
+<td><code>系统导出_申请书_最终版_2026-11-17.doc</code></td>
+<td>同一份的 DOC 原始导出</td>
+<td><strong>A</strong></td>
+<td>内容同上；Word 打开</td>
+</tr>
+<tr>
+<td><code>申请书_Word定稿_2026-11-17.docx</code></td>
+<td>提交前的 Word 定稿（2026-11-30 已更正宅电笔误）</td>
+<td><strong>B</strong></td>
+<td>排版用；金额等字段以系统导出为准</td>
+</tr>
+</tbody>
+</table>
+<p><strong>已知硬伤（不影响内容，但打印会难看）：</strong></p>
+<ul>
+<li>系统导出第 7 页「1. 与本项目有关的研究积累…」「2. 已具备的条件…」<strong>重复两遍</strong>，是系统表单渲染问题；Word 定稿正常。</li>
+<li>第 9 页签名/导师意见/院系意见为空；如交纸质版需补签。</li>
+<li>姓名在系统字段里显示为「李丞<strong>淵</strong>」（学籍写法），正文统一用「李丞<strong>渊</strong>」。</li>
+<li>Word 定稿的宅电笔误 15373772558（第 5 位应为 6）已于 2026-11-30 更正为 15363772558；系统提交版原本正确。</li>
+<li>指导教师电话/邮箱为空；系统院系显示「计算机学院」。</li>
+<li>含两位成员手机号，转发请注意对象。</li>
+</ul>
+<hr />
+<h2>30_研究内容_当前口径</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CED-GraphRAG_R0_研究设计_2026-11-11.md</code></td>
+<td>最完整的方法稿：威胁模型、攻击机制、三组件、判据、相关工作、验证计划、局限、数字出处</td>
+<td><strong>A</strong></td>
+<td><strong>方法部分的主文档</strong>。明确「尚无实验结果」，含 H0/H1/H2 与止损条件</td>
+</tr>
+<tr>
+<td><code>GraphRAG_文献综述_修订版_2026-11-17.docx</code></td>
+<td>15 篇参考文献的中文综述，约 7300 字</td>
+<td><strong>A</strong></td>
+<td>已与申请书一起定稿；引用前仍建议回原文核对具体数字</td>
+</tr>
+<tr>
+<td><code>GraphRAG_文献综述_修订版.pdf</code></td>
+<td>同上 PDF</td>
+<td><strong>A</strong></td>
+<td>便于直接阅读</td>
+</tr>
+<tr>
+<td><code>候选题目_三个方案_2026-11-16.md</code></td>
+<td>三个候选题目（方案一/二/六）及比较</td>
+<td><strong>B</strong></td>
+<td>最终选方案一，即现在的项目名</td>
+</tr>
+<tr>
+<td><code>威胁模型卡与撞题清单_2026-11-11.md</code></td>
+<td>威胁模型填写模板 + 4 条检索式 + 撞题判定标准</td>
+<td><strong>B</strong></td>
+<td>方法过程材料；部分检索式可复用于答辩前补查</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>40_汇报材料</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CED-GraphRAG_研究汇报_15页_2026-11.pptx</code></td>
+<td>15 页阶段汇报 deck：攻击 → 五种防御 → 候选方案 → 撞题 → 计划</td>
+<td><strong>B</strong></td>
+<td>11/12 汇报用，文件最后保存于 11/16；<strong>不是 5 分钟答辩 PPT</strong>，信息密度高，不能直接拿去答辩</td>
+</tr>
+<tr>
+<td><code>预览图/contact_sheet.png</code></td>
+<td>15 页缩略图拼版</td>
+<td><strong>B</strong></td>
+<td>最快看完 deck 的方式</td>
+</tr>
+<tr>
+<td><code>预览图/preview_01.png</code> … <code>preview_15.png</code></td>
+<td>单页预览</td>
+<td><strong>B</strong></td>
+<td>与 PPT 对应</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>5 分钟答辩 PPT 目前不存在</strong>，由负责人本人制作。制作依据已备齐，见 <code>45_模板与范例参考/</code>。</p>
+</blockquote>
+<hr />
+<h2>45_模板与范例参考</h2>
+<p>模板原件共 879 MB，<strong>只放在本地，不进主资料包</strong>（另见 <code>大创_模板与范例参考_20261130.zip</code>）。本包内只有两份拆解笔记。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_这批模板怎么用.md</code></td>
+<td>12 个模板文件的清单、三套风格对比、推荐 7 页方案、落地操作</td>
+<td><strong>B</strong></td>
+<td>结论：<strong>视觉用南大 2024 奋进版（蓝色），结构用队员的开题报告</strong></td>
+</tr>
+<tr>
+<td><code>队员开题报告_结构拆解与可借鉴点.md</code></td>
+<td>把队友那份国家级大创开题报告（11 页）逐页拆开，提炼 8 条手法，并映射到我们的 7 页</td>
+<td><strong>B</strong></td>
+<td>含"不要照抄的 5 处"</td>
+</tr>
+</tbody>
+</table>
+<p>本地原件目录结构（不在 zip 内）：</p>
+<pre><code>45_模板与范例参考/
+├─ 1_南大官方模板_2024奋进版_四配色/   红黄蓝绿 4 个母版
+├─ 2_南大应用案例_五种场景/            论文答辩 16 页 / 申请汇报 15 页 / 分享介绍 / 教学讲授 / 年度述职
+├─ 3_国家级大创开题报告_队员提供/      复合飞行器…（11 页，218 MB）
+├─ 4_其他南大模板_压缩包/              南大研会 338 MB、校学生会 81 MB
+└─ 5_原始压缩包/                       完整素材版、应用案例简版
+</code></pre>
+<hr />
+<h2>50_沟通记录</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>腾讯会议纪要_2026-11-10_全文.md</code></td>
+<td>11/10 会议纪要全文（腾讯会议元宝自动生成，原文未删改）</td>
+<td><strong>A</strong></td>
+<td>唯一的权威沟通记录。含 6 条硬要求、5 条待办</td>
+</tr>
+<tr>
+<td><code>腾讯会议纪要_2026-11-10_原始JSON.json</code></td>
+<td>纪要原始返回</td>
+<td><strong>A</strong></td>
+<td>备查</td>
+</tr>
+<tr>
+<td><code>腾讯会议纪要_2026-11-10_截图.jpg</code></td>
+<td>手机截图</td>
+<td><strong>B</strong></td>
+<td>备查</td>
+</tr>
+</tbody>
+</table>
+<p><strong>沟通记录完整性说明：</strong></p>
+<ul>
+<li>11/10 会议：有全文纪要。</li>
+<li>11/12 线上会：只有会前材料（15 页 deck + 5 页口播稿），<strong>没有会后纪要</strong>；会议是否召开、结论如何，需负责人补充。</li>
+<li>11/13–11/17 与学长/导师的沟通：<strong>没有导出聊天记录</strong>。</li>
+<li>11/27 答辩通知：有官方 PDF；转达过程无记录。</li>
+</ul>
+<blockquote>
+<p>如果评审需要看微信/QQ 里的具体沟通，请直接向负责人要，资料包里没有。</p>
+</blockquote>
+<hr />
+<h2>60_过程材料_按时间</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>内部备忘_分工与会议_2026-11-11.md</code></td>
+<td>11/12 会前分工、待确认三件事、预判追问</td>
+<td><strong>B</strong></td>
+<td><strong>原文件标注「不外发」</strong>；按负责人要求一并提供，请勿再外传</td>
+</tr>
+<tr>
+<td><code>CED-R0_负责人自写初稿_2026-11-11.md</code></td>
+<td>负责人自己写的第一版方案（不是 AI 代写）</td>
+<td><strong>B</strong></td>
+<td>已被 R0 取代；用于看思路来源</td>
+</tr>
+<tr>
+<td><code>CED-R0_给队友看的研究思路_2026-11-11.md</code></td>
+<td>给王聿煊看的三页版</td>
+<td><strong>B</strong></td>
+<td>简化版，部分表述早于 R0</td>
+</tr>
+<tr>
+<td><code>00_交接说明_给下一个Agent_2026-11-11.md</code></td>
+<td>给接手 AI 的交接文档：硬约束、已核实事实、文件清单、沟通方式</td>
+<td><strong>B</strong></td>
+<td>信息很全，但写作对象是 AI；其中「PGO」等旧口径已废弃</td>
+</tr>
+<tr>
+<td><code>2026-11-12_5页汇报稿与口播.md</code></td>
+<td>11/12 汇报的 5 页骨架 + 口播 + 预判问答</td>
+<td><strong>B</strong></td>
+<td>讲的是攻击论文，不是最终答辩；可复用「98% 限定」等话术</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>90_历史材料_已过时或仅参考</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>级别</th>
+<th>为什么不要引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>大创研究设想_LLM_Agent安全_2026-10-29.md/.docx</code></td>
+<td>最早方向：间接提示注入 / 参数级来源追踪</td>
+<td><strong>C</strong></td>
+<td>已暂停，与现题目无关</td>
+</tr>
+<tr>
+<td><code>GraphRAG论文笔记与选题结论_2026-11-09_数字有误勿引用.md/.docx</code></td>
+<td>AI 整理的论文笔记</td>
+<td><strong>C</strong></td>
+<td><strong>数字有错</strong>（把 98% 错挂在 KEPo 上）；禁止进综述</td>
+</tr>
+<tr>
+<td><code>早期解读_一篇假帖子走一遍_9页.pdf</code></td>
+<td>早期故事化解读</td>
+<td><strong>C</strong></td>
+<td>基于旧方案</td>
+</tr>
+<tr>
+<td><code>早期解读_五篇论文与选题_29页.pdf</code></td>
+<td>早期零基础解读</td>
+<td><strong>C</strong></td>
+<td>基于旧方案；可当科普，不可当依据</td>
+</tr>
+<tr>
+<td><code>早期网页版_grag_explained.html</code></td>
+<td>早期网页解读</td>
+<td><strong>C</strong></td>
+<td>旧方案</td>
+</tr>
+<tr>
+<td><code>早期网页版_chronoguard_simple.html</code></td>
+<td>早期「ChronoGuard」网页</td>
+<td><strong>C</strong></td>
+<td>旧方案；该词已禁用</td>
+</tr>
+<tr>
+<td><code>早期配图_c10.png</code> / <code>c11.png</code></td>
+<td>早期配图</td>
+<td><strong>C</strong></td>
+<td>未核实出处</td>
+</tr>
+<tr>
+<td><code>早期汇报_队友版_14页.pptx</code></td>
+<td>11/12 前的队友版 deck</td>
+<td><strong>C</strong></td>
+<td>已被 15 页版取代</td>
+</tr>
+<tr>
+<td><code>01_当时任务_等你的防御方案_2026-11-11.md</code></td>
+<td>当时的任务说明</td>
+<td><strong>C</strong></td>
+<td>已完成的历史任务</td>
+</tr>
+<tr>
+<td><code>早期纲要_周四讨论与下一步_含作废的四切入点.md</code></td>
+<td>早期纲要（A/B/C/D 四个切入点）</td>
+<td><strong>C</strong></td>
+<td>四切入点已作废</td>
+</tr>
+<tr>
+<td><code>早期精读工作台_以KEPo为主_部分作废.md</code></td>
+<td>早期精读工作台</td>
+<td><strong>C</strong></td>
+<td>当时以 KEPo 为主攻，已改</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>没有包含在包里的东西</h2>
+<table>
+<thead>
+<tr>
+<th>东西</th>
+<th>为什么没放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 分钟答辩 PPT</td>
+<td><strong>还没做</strong></td>
+</tr>
+<tr>
+<td>TDP 全文</td>
+<td>没拿到；只有 NeurIPS 2026 poster 信息</td>
+</tr>
+<tr>
+<td>Google Scholar 系统查重结果</td>
+<td>没做；只有初步检索</td>
+</tr>
+<tr>
+<td>实验代码 / 数据 / 结果</td>
+<td>还没开始复现</td>
+</tr>
+<tr>
+<td>微信/QQ 聊天记录</td>
+<td>未导出</td>
+</tr>
+<tr>
+<td>申请书排版脚本、PPT 构建脚本、Python 依赖</td>
+<td>属于工具链，不是项目资料</td>
+</tr>
+<tr>
+<td><code>大创申请书_整理稿.docx</code>、<code>排版预览.pdf</code>、多个版本备份</td>
+<td>已被 11/17 系统提交版取代</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>一句话读法</h2>
+<ul>
+<li><strong>只读三份</strong>：本索引上一层的 <code>00_先读我</code> → <code>30_.../CED-GraphRAG_R0</code> 摘要+第 3/5/7 节 → <code>20_.../系统导出 PDF</code>。</li>
+<li><strong>要挑毛病</strong>：直接看 <code>00_先读我</code> 第 8 节（风险）和第 10 节（想请你看什么）。</li>
+<li><strong>要看历史</strong>：90 文件夹；但记住那里面的数字和结论基本都不能用。</li>
+</ul>
+</main>
+</body>
+</html>

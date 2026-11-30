@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一页纸事实卡｜2027 大创 GraphRAG 投毒防御</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f4f7; color:#1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height:1.78; font-size:15px; }
+main { max-width: 1000px; margin: 28px auto 60px; background:#fff; padding: 46px 58px 64px;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); border-radius: 10px; }
+nav { max-width:1000px; margin:18px auto -10px; padding:0 8px; font-size:13px; color:#57606a; }
+nav a { color:#0969da; text-decoration:none; margin-right:14px; }
+nav a:hover { text-decoration:underline; }
+h1 { font-size:30px; line-height:1.35; border-bottom:2px solid #d8dee4; padding-bottom:12px; margin:0 0 18px; }
+h2 { font-size:21px; margin:38px 0 14px; padding-bottom:6px; border-bottom:1px solid #e7ebef; }
+h3 { font-size:17px; margin:26px 0 10px; }
+p { margin:10px 0; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:13.5px; }
+th, td { border:1px solid #d0d7de; padding:7px 10px; vertical-align:top; text-align:left; }
+th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fcfcfd; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:90%; }
+pre { background:#f6f8fa; padding:16px 18px; border-radius:8px; overflow:auto; border:1px solid #e7ebef; }
+pre code { background:none; padding:0; }
+blockquote { margin:16px 0; padding:8px 18px; border-left:4px solid #cfd8e3; background:#fafbfc; color:#57606a; }
+blockquote p { margin:6px 0; }
+hr { border:0; border-top:1px solid #e7ebef; margin:32px 0; }
+a { color:#0969da; }
+strong { font-weight:600; }
+@media print { body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0} nav{display:none} }
+</style>
+</head>
+<body>
+<nav><strong>资料包导航：</strong><a href="index.html">项目导读</a><a href="01_一页纸事实卡.html">一页纸事实卡</a><a href="02_文件索引与可信度分级.html">文件索引</a><a href="45_模板与范例参考/00_这批模板怎么用.html">模板用法</a><span style="color:#8c959f">（本页可直接打印或另存为 PDF）</span></nav>
+<main>
+<h1>一页纸事实卡｜2027 大创</h1>
+<blockquote>
+<p>项目：<strong>《面向关系增强投毒的 GraphRAG 检索结构与来源证据一致性方法研究》</strong>
+单位：南京大学 软件学院　｜　阶段：<strong>预立项答辩</strong>（2026-12-02 16:00，第一组第 17 号，费彝民楼 B-501）
+本卡所有数字都带限定；不要只转述数字，转述时把限定一起带上。</p>
+</blockquote>
+<hr />
+<h2>1. 一句话</h2>
+<p>GraphRAG 里一条关系排得靠前，可能是「多份独立原文直接支持」，也可能是「攻击者堆周边关系把结构做显眼」。两者在检索结果里长得一样；本项目要把它们分开，并用受控删除实验验证「结构放大」这个解释。</p>
+<hr />
+<h2>2. 基本信息</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负责人</td>
+<td>李丞渊，251880040，软件工程3班</td>
+</tr>
+<tr>
+<td>成员</td>
+<td>王聿煊，251276013，软件工程2班</td>
+</tr>
+<tr>
+<td>指导教师</td>
+<td>仲盛（工号 1207015，教授）</td>
+</tr>
+<tr>
+<td>指导学长</td>
+<td>韩庭轩（研究生，非正式成员）</td>
+</tr>
+<tr>
+<td>类型/来源</td>
+<td>创新类；A 学生自主选题</td>
+</tr>
+<tr>
+<td>申请金额</td>
+<td>6000 元（申请额，不是已批）</td>
+</tr>
+<tr>
+<td>期限/级别</td>
+<td>一年期；拟申报校级</td>
+</tr>
+<tr>
+<td>官方编号</td>
+<td>预立项答辩 第一组 第 17 号</td>
+</tr>
+<tr>
+<td>系统状态</td>
+<td>申报 11-17 18:32 提交 → 学院 11-18 10:55 审核通过 → <strong>学校审核进行中</strong>；分组大表第 302 行状态为「学院审核项目通过」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 时间线</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-29</td>
+<td>最早方向：LLM Agent 安全 / 间接提示注入（已暂停）</td>
+</tr>
+<tr>
+<td>11-09</td>
+<td>GraphRAG 五篇论文笔记（AI 整理，数字有错，禁引用）</td>
+</tr>
+<tr>
+<td><strong>11-10 晚</strong></td>
+<td>腾讯会议（王聿煊、韩庭轩、李丞渊）：定图安全方向，提 6 条硬要求</td>
+</tr>
+<tr>
+<td>11-11</td>
+<td>主攻改为 GRAGPoison；查撞题；负责人自写 CED-R0</td>
+</tr>
+<tr>
+<td><strong>11-12 20:00</strong></td>
+<td>按约定安排线上会；会前材料 15 页 deck，无会后纪要</td>
+</tr>
+<tr>
+<td>11-16</td>
+<td>从三个题目中选方案一；官方样表重做申请书</td>
+</tr>
+<tr>
+<td>11-17</td>
+<td>系统提交；文献综述定稿</td>
+</tr>
+<tr>
+<td>11-18</td>
+<td>学院审核通过（王东霞 10:55）</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>学院发预立项答辩通知（本项目第一组第 17 号）</td>
+</tr>
+<tr>
+<td>11-30</td>
+<td>答辩准备：纸质申报表已打印、纸质申请书已交学院大创管理员、全员到场已确认；<strong>仅 5 分钟 PPT 未完成</strong></td>
+</tr>
+<tr>
+<td><strong>12-02 16:00</strong></td>
+<td><strong>预立项答辩</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. 关键数字（带限定）</h2>
+<table>
+<thead>
+<tr>
+<th>数字</th>
+<th>正确说法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>98.2%</strong></td>
+<td>Cyber-Security 数据集 + GPT-4o + KG-aware 这一格的 ASR；同表 Geographic 81.1、Medical 83.5、MuSiQue 91.1</td>
+</tr>
+<tr>
+<td><strong>89.2% → 45.7%</strong></td>
+<td>MuSiQue 上来源可信度加权的<strong>简化测试</strong>（可疑源 3/5、干净源 5/5）；不能说「完整防御」或「唯一有效」</td>
+</tr>
+<tr>
+<td><strong>约 2%</strong></td>
+<td>查询改写带来的 ASR 降幅</td>
+</tr>
+<tr>
+<td><strong>≤5.8%</strong></td>
+<td>允许模型用内部知识带来的降幅</td>
+</tr>
+<tr>
+<td><strong>约 10%</strong></td>
+<td>CoT 一致性检测的降幅，且部分领域无效</td>
+</tr>
+<tr>
+<td><strong>AUC 0.53</strong></td>
+<td>困惑度检测对 GPT-4o 生成文本，接近随机</td>
+</tr>
+<tr>
+<td><strong>7.0% / 10.7%</strong></td>
+<td>去掉 explicit negation 后，平均 / 医疗数据集 ASR 降幅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. 方法三句话</h2>
+<ol>
+<li><strong>索引期</strong>：给每条关系记证据账本——原文片段、来源族、直接支持 / 增强支持 / 来源依赖。</li>
+<li><strong>检索期</strong>：比较关系的结构排名与独立直接证据，按同领域、同关系类型、相近证据条件做条件化失配判断；高风险软降权或转核验，<strong>不自动删除</strong>。</li>
+<li><strong>离线</strong>：保留直接证据，只删增强声明，重建局部图重跑检索；和匹配的正常关系比排名跌幅。<strong>这一步不进线上。</strong></li>
+</ol>
+<p><strong>三个假设</strong>：H0 分布可区分（不成立则方法无效）；H1 拓扑判别在攻击变化时退化更快（不成立则与 TDP 的区别不构成贡献）；H2 合法单源误报可控（不成立则不可部署）。</p>
+<hr />
+<h2>6. 撞题地图</h2>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TDP</strong>（NeurIPS 2026）</td>
+<td><strong>最像，主基线</strong>；拓扑判别 vs 我们的受控删除归因；全文未拿到</td>
+</tr>
+<tr>
+<td><strong>HoG-GRAG</strong>（ACL 2026 short）</td>
+<td>真撞题但不同路；它依赖「多跳可拆、每跳可单独检查」</td>
+</tr>
+<tr>
+<td><strong>AuthSelect</strong>（arXiv 2606.12290）</td>
+<td>威胁模型是直接写图结构，与我们「只能追加文本」不同</td>
+</tr>
+<tr>
+<td>KEPo / LogicPoison</td>
+<td>攻击方，第二条线 / 相邻工作</td>
+</tr>
+<tr>
+<td>EvLink / LineageRAG / GraphRAGProv</td>
+<td>证据溯源基础，不是直接撞题</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. 现在有什么 / 缺什么</h2>
+<p><strong>有</strong>：文献综述（15 篇）、威胁模型、撞题初查、CED-GraphRAG R0 研究设计、15 页阶段汇报、系统提交的申请书。</p>
+<p><strong>缺</strong>：任何实验；TDP 全文；Google Scholar 系统查重；5 分钟答辩 PPT；答辩演练；证据标注规范；算力方案。</p>
+<p><strong>最大风险</strong>：① TDP 如果已经做了归因/干预，选题的差别就没了；② 零实验，不能宣称能防；③ 5 分钟 PPT 还没做。</p>
+<hr />
+<h2>8. 答辩规则（官方）</h2>
+<ul>
+<li><strong>12-02（周三）16:00</strong>，鼓楼 费彝民楼 <strong>B-501</strong>。</li>
+<li><strong>全员必须出席</strong>；缺席 = 自动弃权，<strong>无补答辩</strong>。</li>
+<li>PPT <strong>严格 ≤5 分钟</strong>；<strong>提前 20 分钟</strong>到场拷贝并试放。</li>
+<li>由 <strong>1 名成员</strong>陈述；提问时其他人可补充。</li>
+<li>本次只定<strong>预立项名单</strong>；正式立项、等级、经费待 <strong>2027 春季中期考核</strong>后确定。</li>
+<li>到场要带：<strong>纸质申报表 1 份（导师签字，交院系创新联系人留存）</strong> + PPT（U 盘）；PPT 不需上传系统。</li>
+</ul>
+<blockquote>
+<p>注意：<strong>2026 秋季的「结题考核」与本项目无关</strong>。结题对象是 2025 批次两年期、2026 批次一年期已立项项目；本项目是 2027 批次，尚在预立项阶段，2027 年 1 月才开始执行。</p>
+</blockquote>
+<hr />
+<h2>9. 先看哪几份</h2>
+<ol>
+<li><code>00_先读我_项目导读.md</code>（全局）</li>
+<li><code>30_研究内容_当前口径/CED-GraphRAG_R0_研究设计_2026-11-11.md</code>（方法）</li>
+<li><code>20_申请书_最终提交版/系统导出_申请书_最终版_2026-11-17.pdf</code>（官方口径）</li>
+<li><code>40_汇报材料/预览图/contact_sheet.png</code>（15 页 deck 一眼看完）</li>
+<li><code>50_沟通记录/腾讯会议纪要_2026-11-10_全文.md</code>（学长要求）</li>
+</ol>
+<hr />
+<h2>10. 三个不要</h2>
+<ol>
+<li>不要把 AI 总结当原文；带「AI 整理」的笔记数字有错。</li>
+<li>不要说「首次提出」「完全没有重复」「已经能防住」。</li>
+<li>不要用「时序投毒 / ChronoGuard / 四道门 / 登记本」这些旧词。</li>
+</ol>
+</main>
+</body>
+</html>
